@@ -40,7 +40,7 @@ dock2_parts = [
  ('U1', 'BP5293-50', 19.04, 15.5, 24.12, 15.5, 'r', 0, 3.4),
  ('C2', '100uF 35V', 9.6, 18.77, 9.6, 16.23, 'c', -0.6, -4.8),
  ('C3', '100uF', 18.5, 9, 18.5, 6.46, 'c', -5.6, 0),
- ('D3', 'TVS P6KE18A', 6.8, 19.92, 6.8, 25, 'zener', 0, 3.8),
+ ('D3', 'TVS P4KE15A', 6.8, 19.92, 6.8, 25, 'zener', 0, 3.8),
 ]
 dock2_conns = [(12, 3.6), (14.5, 3.6), (23.5, 3.6), (26, 3.6),
                (32.385, 12.155), (31.115, 17.235), (32.385, 19.775), (31.115, 22.315),
@@ -108,7 +108,7 @@ io(ax, 0, y, 'J2 +12V (key)', 'l')
 x = res_h(ax, 0, y, 'F1 PTC'); dot(ax, x, y)
 x = diode_h(ax, x, y, 'D2 1N4007'); dot(ax, x, y)
 ax.annotate('VIN', (x - 0.4, y + 0.55), fontsize=8.5, ha='center')
-yy = zener_v(ax, x + 0.9, y, 'D3 TVS P6KE18A'); gnd(ax, x + 0.9, yy)
+yy = zener_v(ax, x + 0.9, y, 'D3 TVS P4KE15A'); gnd(ax, x + 0.9, yy)
 yy = cap_v(ax, x + 3.6, y, 'C2 100uF/35V'); gnd(ax, x + 3.6, yy)
 wire(ax, x, y, x + 4.6, y)
 ax.add_patch(Rectangle((x + 4.6, y - 0.9), 3.6, 1.8, facecolor='white', edgecolor='black', lw=1.2))

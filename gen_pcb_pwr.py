@@ -2,7 +2,7 @@
 """BIKE POWER v1 -- bike 12V -> 5V supply board for the RP2040 meter.
 64x32mm, all through-hole. Key-switched +12V in (J1) -> PTC polyfuse (F1)
 -> reverse-polarity diode (D1 1N4007) -> VIN rail with 470uF (C1) and
-TVS P6KE18A (D2) to GND -> ROHM BP5293-50 module (U1, 5V/1A) -> 5V out
+TVS P4KE15A (D2) to GND -> ROHM BP5293-50 module (U1, 5V/1A) -> 5V out
 (J2) with 100uF (C2). Frame: origin bottom-left, x right, y up (Gerber).
 """
 import math, os, zipfile
@@ -23,7 +23,7 @@ pad(3, 25, 'VIN_RAW'); pad(3, 22.5, 'GND')            # J1 JST-XH IN (+12V key /
 pad(10.5, 25, 'VIN_RAW'); pad(10.5, 19.92, 'MID')     # F1 PTC polyfuse
 pad(14, 19.92, 'MID'); pad(24.16, 19.92, 'VIN')       # D1 1N4007 (anode -> cathode)
 pad(28, 19.92, 'VIN'); pad(28, 14.84, 'GND')          # C1 470uF/35V (+ / -)
-pad(36, 21, 'VIN'); pad(36, 15.92, 'GND')             # D2 TVS P6KE18A (cathode / anode)
+pad(36, 21, 'VIN'); pad(36, 15.92, 'GND')             # D2 TVS P4KE15A (cathode / anode)
 pad(38, 11, 'VIN'); pad(40.54, 11, 'GND'); pad(43.08, 11, 'OUT5V')  # U1 BP5293-50 (IN/GND/OUT)
 pad(54, 11, 'OUT5V'); pad(54, 8.46, 'GND')            # C2 100uF/10V (+ / -)
 pad(60.5, 11, 'OUT5V'); pad(60.5, 8.5, 'GND')         # J2 JST-XH OUT (+5V / GND)

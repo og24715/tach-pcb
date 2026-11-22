@@ -64,7 +64,7 @@ pad(28.3, 14.08, 'MID'); pad(28.3, 9, 'VIN')              # D2 1N4007 vertical (
 pad(19.04, 15.5, 'VIN'); pad(21.58, 15.5, 'GND'); pad(24.12, 15.5, 'VSYS')  # U1 BP5293-50
 pad(9.6, 18.77, 'VIN'); pad(9.6, 16.23, 'GND')            # C2 100uF/35V D6.3 (+ north)
 pad(18.5, 9, 'VSYS'); pad(18.5, 6.46, 'GND')              # C3 100uF (+ north; - pad merges into GND bus)
-pad(6.8, 19.92, 'VIN'); pad(6.8, 25, 'GND')               # D3 TVS P6KE18A vertical (band = VIN, south)
+pad(6.8, 19.92, 'VIN'); pad(6.8, 25, 'GND')               # D3 TVS P4KE15A vertical (band = VIN, south)
 # VIN_RAW: J2 -> F1 (F)
 tr(23.5, 3.6, 23.5, 9, 1.0, 'VIN_RAW', 'F')
 tr(23.5, 9, 26, 9, 1.0, 'VIN_RAW', 'F')

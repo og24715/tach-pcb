@@ -6,7 +6,7 @@ and header positions as TACH DOCK V1. Two circuits on one disc:
 - **Tach input** (v1 topology): J1 -> R1 100k -> node A (D1 zener 3.3V +
   C1 1nF to GND) -> R3 10k -> GP15 (header H1 pin 15).
 - **Bike power**: J2 (key-switched +12V) -> F1 PTC polyfuse -> D2 1N4007
-  (reverse protection) -> VIN rail (D3 TVS P6KE18A + C2 100µF/35V to GND)
+  (reverse protection) -> VIN rail (D3 TVS P4KE15A + C2 100µF/35V to GND)
   -> U1 BP5293-50 -> +5V straight into the Waveshare's **VSYS pin
   (H2 pin 18)**. C3 100µF sits on the 5V output. **No USB cable needed** —
   the disc's only inputs are the tach signal and key-on 12V.
@@ -38,7 +38,7 @@ no hole; a full 40-hole field at 1.27mm pitch is not manufacturable):
 | C1 | 1nF ceramic "102" (kit) | |
 | F1 | PTC polyfuse RHEF100 (buy) | lead pitch 5.8mm vs board 5.08 — bend leads slightly |
 | D2 | 1N4007 (kit) | vertical; **band (cathode) = south (VIN side)** |
-| D3 | TVS P6KE18A (buy) | vertical; **band (cathode) = south (VIN side)** |
+| D3 | TVS P4KE15A (buy) | vertical; **band (cathode) = south (VIN side)** |
 | U1 | ROHM BP5293-50 (Akizuki ¥240) | pins west->east: 1 VIN, 2 GND, 3 VOUT; body extends north of the pin row |
 | C2 | 100µF/35V electrolytic Ø6.3×11, pitch 2.5 (buy) | **+ = north** (silk '+' mark). NOT the 470µF of the standalone power board — see rev2 note |
 | C3 | 100µF/16V electrolytic Ø6.3×11, pitch 2.5 (buy) | **+ = north** (silk '+' mark) |

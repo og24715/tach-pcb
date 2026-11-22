@@ -525,7 +525,7 @@
 				)
 			)
 		)
-		(property "Value" "TVS P6KE18A"
+		(property "Value" "TVS P4KE15A"
 			(at 0 3.4)
 			(layer "F.Fab")
 			(uuid "cf38fd17-44f7-4da8-86ee-073f791eee8b")
