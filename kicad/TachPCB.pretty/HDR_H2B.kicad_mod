@@ -1,0 +1,103 @@
+(footprint "HDR_H2B"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "TachPCB generated footprint HDR_H2B")
+	(tags "tachpcb")
+		(property "Reference" "REF**"
+			(at 0 -3.4)
+			(layer "F.Fab")
+			(uuid "443e7f0c-50a2-4720-8f8d-c960da0c4b29")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "HDR_H2B"
+			(at 0 3.4)
+			(layer "F.Fab")
+			(uuid "b7dea35d-9bf1-4761-822c-f409ff379028")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bbe264d5-27f2-429f-b144-774746decd07")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.1905)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "aa37bcf3-e73d-4670-954d-c67cfda4892a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.1905)
+				)
+			)
+		)
+	(attr through_hole)
+	(fp_rect
+		(start -1.747 -6.403)
+		(end 1.323 6.827)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "98f4e44a-eaf9-41a8-8c79-3632c73a75a6")
+	)
+		(pad "1" thru_hole circle
+			(at -0.847 -5.503)
+			(size 1.3 1.3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(pintype "passive")
+			(uuid "70faace5-d2b4-48dc-b6af-7652dbd3e7c4")
+		)
+		(pad "10" thru_hole circle
+			(at 0.423 -0.423)
+			(size 1.3 1.3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(pintype "passive")
+			(uuid "1c02a053-30ca-4412-ad19-f60835cdf1fe")
+		)
+		(pad "18" thru_hole circle
+			(at 0.423 4.657)
+			(size 1.3 1.3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(pintype "passive")
+			(uuid "9b79a697-8bb3-49c6-a005-15557f6742d8")
+		)
+		(pad "19" thru_hole circle
+			(at -0.847 5.927)
+			(size 1.3 1.3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(pintype "passive")
+			(uuid "bb49e7db-9cf7-48e6-8ea0-ec8583fd71ee")
+		)
+	(embedded_fonts no)
+)

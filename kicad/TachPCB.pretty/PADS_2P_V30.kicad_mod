@@ -1,0 +1,85 @@
+(footprint "PADS_2P_V30"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "TachPCB generated footprint PADS_2P_V30")
+	(tags "tachpcb")
+		(property "Reference" "REF**"
+			(at 0 -3.4)
+			(layer "F.Fab")
+			(uuid "0e195d68-1e1a-42dd-9c4c-df5e3f59c95c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "PADS_2P_V30"
+			(at 0 3.4)
+			(layer "F.Fab")
+			(uuid "1fe3bcb3-d60a-4cce-8c8f-477b8a2ca7df")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1838b0fb-ee9e-4f0f-a06b-141850282e6a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.1905)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "15ae924d-3d07-4201-a9ea-9dee37312a31")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.1905)
+				)
+			)
+		)
+	(attr through_hole)
+	(fp_rect
+		(start -1.1 -2.6)
+		(end 1.1 2.6)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "eda09c75-2e8d-4f5e-a55c-c97a54a9ae8e")
+	)
+		(pad "1" thru_hole circle
+			(at 0 -1.5)
+			(size 1.7 1.7)
+			(drill 0.9)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(pintype "passive")
+			(uuid "7a0fac76-e9a0-4cde-84fc-9f88d1360b90")
+		)
+		(pad "2" thru_hole circle
+			(at 0 1.5)
+			(size 1.7 1.7)
+			(drill 0.9)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(pintype "passive")
+			(uuid "387d0092-6bc8-4e6b-9c9e-6f56eca6ac43")
+		)
+	(embedded_fonts no)
+)

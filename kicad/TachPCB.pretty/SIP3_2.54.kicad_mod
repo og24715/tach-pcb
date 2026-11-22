@@ -1,0 +1,94 @@
+(footprint "SIP3_2.54"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "TachPCB generated footprint SIP3_2.54")
+	(tags "tachpcb")
+		(property "Reference" "REF**"
+			(at 0 -3.4)
+			(layer "F.Fab")
+			(uuid "eb88f3b9-55ac-463f-85d4-0626ebe0fc88")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "SIP3_2.54"
+			(at 0 3.4)
+			(layer "F.Fab")
+			(uuid "b332b4e8-1382-465c-bd91-6933a0b3fc9b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eea8afe4-26bf-4db9-b322-4e227c22e09a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.1905)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ddbdac95-6f6c-4dbe-8aee-90f0037b6b01")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.1905)
+				)
+			)
+		)
+	(attr through_hole)
+	(fp_rect
+		(start -3.64 -1.1)
+		(end 3.64 1.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "d9b13de5-8bb6-40d6-8438-1ed80f5a6123")
+	)
+		(pad "1" thru_hole circle
+			(at -2.54 0)
+			(size 1.7 1.7)
+			(drill 0.9)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(pintype "passive")
+			(uuid "f28f76dd-e66b-4c4f-a355-214b71c03b66")
+		)
+		(pad "2" thru_hole circle
+			(at 0 0)
+			(size 1.7 1.7)
+			(drill 0.9)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(pintype "passive")
+			(uuid "372305f0-db6d-4748-a3a1-3c989b1900f6")
+		)
+		(pad "3" thru_hole circle
+			(at 2.54 0)
+			(size 1.7 1.7)
+			(drill 0.9)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(pintype "passive")
+			(uuid "72157b9c-e0b1-4778-82e2-a47fd81773f0")
+		)
+	(embedded_fonts no)
+)

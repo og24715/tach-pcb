@@ -1,0 +1,43 @@
+** Drc report for bike_input_v2.kicad_pcb **
+** Created on 2026-11-22T10:54:02 **
+** Report includes: Errors, Warnings **
+
+** Found 7 DRC violations **
+[courtyards_overlap]: Courtyards overlap
+    Rule: 基板の設定のコートヤードの制約; error
+    @(26.0000 mm, 18.5400 mm): フットプリント C3
+    @(24.0000 mm, 21.4600 mm): フットプリント R8
+[courtyards_overlap]: Courtyards overlap
+    Rule: 基板の設定のコートヤードの制約; error
+    @(26.0000 mm, 18.5400 mm): フットプリント C3
+    @(28.0000 mm, 21.4600 mm): フットプリント R9
+[courtyards_overlap]: Courtyards overlap
+    Rule: 基板の設定のコートヤードの制約; error
+    @(24.0000 mm, 21.4600 mm): フットプリント R8
+    @(22.0000 mm, 18.5400 mm): フットプリント R6
+[courtyards_overlap]: Courtyards overlap
+    Rule: 基板の設定のコートヤードの制約; error
+    @(28.0000 mm, 21.4600 mm): フットプリント R9
+    @(30.0000 mm, 18.5400 mm): フットプリント D2
+[courtyards_overlap]: Courtyards overlap
+    Rule: 基板の設定のコートヤードの制約; error
+    @(50.0000 mm, 18.5400 mm): フットプリント C4
+    @(43.0800 mm, 16.0000 mm): フットプリント R7
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(1.0000 mm, 38.0000 mm): 配線 [GND] ( bottom_layer 上、長さ: 70.0000 mm )
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(1.6000 mm, 37.2000 mm): 配線 [GND] ( bottom_layer 上、長さ: 31.2000 mm )
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Silkscreen clipped by board edge
+
+** End of Report **

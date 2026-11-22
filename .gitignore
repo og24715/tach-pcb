@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.GTL
+*.GBL
+*.GTS
+*.GBS
+*.GTO
+*.GBO
+*.GKO
+*.TXT
