@@ -14,7 +14,7 @@ and header positions as TACH DOCK V1. Two circuits on one disc:
 
 Generators: `gen_dock.py` (geometry/Gerbers), KiCad project in
 `kicad/tach_dock/` (via `kicad/to_kicad.py`). Assembly maps:
-`schematic_dock2.png`, `placement_dock2.png`.
+`schematic_dock.png`, `placement_dock.png`.
 
 ## Header holes — only 8 drilled
 

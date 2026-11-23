@@ -6,7 +6,7 @@ Geometry sources:
   origin at disc corner, centre 18.25/18.25). Model frame: X = gx-18.25
   (east+), Y = gy-18.25 (north+), USB side = south (-Y).
 - Dock parts mount on the face AWAY from the Waveshare board (-Z here);
-  header pins protrude +Z into the Waveshare sockets (README_dock2.md).
+  header pins protrude +Z into the Waveshare sockets (README.md).
 - Waveshare board: disc D36.5, glass D37.40 (measured), USB-C on the
   south edge. Socket strips at the H1/H2 field centres.
 All mm. Small-part shapes are simplified solids at datasheet sizes.
