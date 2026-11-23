@@ -159,7 +159,7 @@ for e in errs: print("  !!", e)
 if errs: raise SystemExit(1)
 
 # ---------------- gerber writers ----------------
-def F(v): return f"{v * 1000:.0f}"
+def F(v): return f"{v * 10000:.0f}"
 def rect(x, y, w, h): return [(x - w/2, y - h/2), (x + w/2, y - h/2), (x + w/2, y + h/2), (x - w/2, y + h/2)]
 def poly(pts):
     s = f"G54D11*G36*X{F(pts[0][0])}Y{F(pts[0][1])}D02*"
