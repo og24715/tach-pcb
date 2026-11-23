@@ -2,7 +2,7 @@
 """Docked assembly model: TACH DOCK v2 + Waveshare RP2040-LCD-1.28.
 
 Geometry sources:
-- Dock disc, header holes, part pads: gen_pcb_v4.py (gerber frame,
+- Dock disc, header holes, part pads: gen_dock.py (gerber frame,
   origin at disc corner, centre 18.25/18.25). Model frame: X = gx-18.25
   (east+), Y = gy-18.25 (north+), USB side = south (-Y).
 - Dock parts mount on the face AWAY from the Waveshare board (-Z here);
@@ -27,7 +27,7 @@ def add(name, color, shape):
 # ---------------- dock PCB ----------------
 add("dock_pcb", (0.05, 0.42, 0.16), Pos(0, 0, 0.8) * Cylinder(18.25, 1.6))
 
-# header pins (8 drilled positions, from gen_pcb_v4 h1pos/h2pos)
+# header pins (8 drilled positions, from gen_dock h1pos/h2pos)
 def h1(p):
     k = (p - 1) // 2
     return G(32.385 if p % 2 else 31.115, 10.885 + k * 1.27)

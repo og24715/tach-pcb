@@ -30,7 +30,7 @@ def placement(size, parts, conns, title, fname, disc=False):
     plt.tight_layout(); plt.savefig(fname, dpi=150, facecolor='#222'); plt.close()
     print('wrote', fname)
 
-dock2_parts = [
+dock_parts = [
  ('R1', '100k', 12, 29, 22.16, 29, 'r', 0, 2.8),
  ('D1', 'ZENER 3.3V', 23.5, 29, 23.5, 23.92, 'zener', -5.4, 0),
  ('C1', '1nF', 26, 29, 26, 23.92, 'c', 3.6, 1.2),
@@ -42,12 +42,12 @@ dock2_parts = [
  ('C3', '100uF', 18.5, 9, 18.5, 6.46, 'c', -5.6, 0),
  ('D3', 'TVS P4KE15A', 6.8, 19.92, 6.8, 25, 'zener', 0, 3.8),
 ]
-dock2_conns = [(12, 3.6), (14.5, 3.6), (23.5, 3.6), (26, 3.6),
+dock_conns = [(12, 3.6), (14.5, 3.6), (23.5, 3.6), (26, 3.6),
                (32.385, 12.155), (31.115, 17.235), (32.385, 19.775), (31.115, 22.315),
                (4.115, 22.315), (5.385, 17.235), (5.385, 12.155), (4.115, 10.885),
                (21.58, 15.5)]
-placement((7.5, 7.5), dock2_parts, dock2_conns,
-          'TACH DOCK V2 - placement (small rings = header pins)', 'placement_dock2.png', disc=True)
+placement((7.5, 7.5), dock_parts, dock_conns,
+          'TACH DOCK V2 - placement (small rings = header pins)', 'placement_dock.png', disc=True)
 
 # ---------- schematic ----------
 def wire(ax, x1, y1, x2, y2): ax.plot([x1, x2], [y1, y2], 'k-', lw=1.2)
@@ -122,5 +122,5 @@ ax.annotate('POWER', (-4.3, y + 1.15), fontsize=10, weight='bold')
 ax.annotate('GND: J1-2 / J2-2 / H1-20 / H2-19 (common on board)', (0, -10.6), fontsize=8.5)
 ax.set_xlim(-4.6, 21.5); ax.set_ylim(-11.2, 1.9)
 ax.set_aspect('equal'); ax.axis('off'); ax.set_title('TACH DOCK V2 schematic', fontsize=12)
-plt.tight_layout(); plt.savefig('schematic_dock2.png', dpi=150); plt.close()
-print('wrote schematic_dock2.png')
+plt.tight_layout(); plt.savefig('schematic_dock.png', dpi=150); plt.close()
+print('wrote schematic_dock.png')

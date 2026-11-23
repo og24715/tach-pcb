@@ -1,4 +1,0 @@
-(fp_lib_table
-	(version 7)
-	(lib (name "TachPCB") (type "KiCad") (uri "${KIPRJMOD}/../TachPCB.pretty") (options "") (descr ""))
-)

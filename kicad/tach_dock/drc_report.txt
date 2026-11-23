@@ -1,4 +1,4 @@
-** Drc report for tach_dock_v2.kicad_pcb **
+** Drc report for tach_dock.kicad_pcb **
 ** Created on 2026-11-22T14:29:43 **
 ** Report includes: Errors, Warnings **
 

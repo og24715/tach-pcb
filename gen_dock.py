@@ -13,7 +13,7 @@ USB toward -y. Parts face = F.Cu side (away from the Waveshare board).
 import math, os, zipfile
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-NAME = "tach_dock_v2"
+NAME = "tach_dock"
 CX, CY, R = 18.25, 18.25, 18.25
 
 P = []   # pads: (x, y, net, radius, drill_tool)

@@ -161,12 +161,12 @@ def gr_circle(cx, cy, d, layer, w=0.25, fill='no'):
 
 FP_TABLE = '(fp_lib_table\n\t(version 7)\n\t(lib (name "TachPCB") (type "KiCad") (uri "${KIPRJMOD}/../TachPCB.pretty") (options "") (descr ""))\n)\n'
 
-def write_project(name, title, body):
-    outdir = os.path.join(HERE, name)
+def write_project(name, title, body, subdir=''):
+    outdir = os.path.join(HERE, subdir, name)
     os.makedirs(outdir, exist_ok=True)
     skel = SKELETON.replace('(title "SERIAL PIC PROGRAMMER")', f'(title "{title}")')
     open(os.path.join(outdir, f'{name}.kicad_pcb'), 'w').write(skel + body + ')\n')
-    open(os.path.join(outdir, 'fp-lib-table'), 'w').write(FP_TABLE)
+    open(os.path.join(outdir, 'fp-lib-table'), 'w').write(FP_TABLE if not subdir else FP_TABLE.replace('${KIPRJMOD}/../TachPCB.pretty', '${KIPRJMOD}/../../../kicad/TachPCB.pretty'))
     mdir = os.path.join(outdir, 'models'); os.makedirs(mdir, exist_ok=True)
     all_models = dict(MODELS)
     all_models['hdr_h1.wrl'] = hdr_pins(CLASSES, 'HDR_H1')
@@ -210,7 +210,7 @@ ACTIVE_MODELS = {'J1': XH2, 'J2': XH2, 'J3': XH2, 'J5': (XH6[0], 1.0, 90),
                  'R7': RES_H, 'C4': DISC, 'R8': RES_V, 'C5': DISC,
                  'D3': DIO_V, 'R10': RES_H, 'R11': RES_H, 'R12': RES_V,
                  'C6': DISC, 'R13': RES_H}
-m = load_model('gen_pcb_v2.py')
+m = load_model('archive/gen_pcb_v2.py')
 body = ''
 body += P('J1', 'XH-2P TACH', 'CONN_2P_V', [('1', 4, 34, 'TACH_IN'), ('2', 4, 31.5, 'GND')])
 body += P('J2', 'XH-2P VBAT', 'CONN_2P_V', [('1', 4, 26, 'VBAT_IN'), ('2', 4, 23.5, 'GND')])
@@ -261,13 +261,13 @@ body += part_labels({'R1': '100k', 'D1': '3.3V', 'C1': '1nF', 'C2': 'SPARE', 'R3
                      'R5': (9.5, 26.95), 'R6': (17.8, 22), 'C3': (27.6, 27.0), 'D2': (31.6, 22.5), 'R7': (39, 26.95), 'C4': (44.5, 22.5),
                      'R8': (21.3, 15.9), 'R9': (26.5, 15.9), 'C5': (34.6, 20), 'D3': (38.6, 14.6), 'R10': (45.2, 20),
                      'R11': (11, 11.45), 'R12': (25, 11.45), 'C6': (29.6, 11.45), 'R13': (43.6, 7.5)})
-write_project('bike_input_v2', 'BIKE INPUT V2', body)
+write_project('bike_input_v2', 'BIKE INPUT V2', body, '../archive/kicad')
 
 # ================= TACH DOCK v1 =================
 BH = 36.5
 ACTIVE_MODELS = {'J1': (XH2[0], 1.0, 90), 'R1': RES_H, 'D1': DIO_V, 'C1': DISC,
                  'R3': (RES_H[0], 1.0, 90), 'H1': ('models/hdr_h1.wrl', 0.3937, 0), 'H2': ('models/hdr_h2.wrl', 0.3937, 0)}
-m3 = load_model('gen_pcb_v3.py')
+m3 = load_model('archive/gen_pcb_v3.py')
 h1, h2 = m3['h1pos'], m3['h2pos']
 body = ''
 body += P('J1', 'XH-2P FROM BIKE', 'CONN_2P_H', [('1', 12, 3.6, 'TACH_IN'), ('2', 14.5, 3.6, 'GND')])
@@ -291,7 +291,7 @@ body += gr_circle(12, 5.9, 1.0, 'F.SilkS', 0.1, 'solid')
 body += silk_text(8.4, 7.4, 'J1 1:SIG 2:GND', 0.13)
 body += part_labels({'R1': '100k', 'D1': '3.3V', 'C1': '1nF', 'R3': '10k'},
                     {'R1': (13, 29.95), 'D1': (25.1, 26), 'C1': (24.6, 21.6), 'R3': (24.2, 20.5)})
-write_project('tach_dock_v1', 'TACH DOCK V1', body)
+write_project('tach_dock_v1', 'TACH DOCK V1', body, '../archive/kicad')
 
 # ================= BIKE POWER v1 =================
 BH = 32.0
@@ -300,7 +300,7 @@ CAP63 = (f'{_3D}/Capacitor_THT.3dshapes/CP_Radial_D6.3mm_P2.50mm.step', 1.0, 0)
 DIO_H = (f'{_3D}/Diode_THT.3dshapes/D_DO-41_SOD81_P10.16mm_Horizontal.step', 1.0, 0)
 ACTIVE_MODELS = {'J1': XH2, 'J2': XH2, 'F1': DISC, 'D1': DIO_H, 'C1': CAP10,
                  'D2': DIO_V, 'U1': ('models/bp5293.wrl', 0.3937, 0), 'C2': CAP63}
-mp = load_model('gen_pcb_pwr.py')
+mp = load_model('archive/gen_pcb_pwr.py')
 body = ''
 body += P('J1', 'XH-2P IN 12V', 'CONN_2P_V', [('1', 3, 25, 'VIN_RAW'), ('2', 3, 22.5, 'GND')])
 body += P('F1', 'PTC FUSE', 'VERT_5.08', [('1', 10.5, 25, 'VIN_RAW'), ('2', 10.5, 19.92, 'MID')])
@@ -327,7 +327,7 @@ body += silk_text(50.3, 12.2, '+', 0.15)   # C2 polarity
 body += part_labels({'F1': 'PTC', 'D1': '1N4007', 'C1': '470uF', 'D2': 'TVS', 'U1': 'BP5293-50', 'C2': '100uF'},
                     {'F1': (7, 16.3), 'D1': (16.0, 22.8), 'C1': (24.5, 10.6), 'D2': (38.3, 17.5),
                      'U1': (33, 5.9), 'C2': (48.5, 5.6)})
-write_project('bike_power_v1', 'BIKE POWER V1', body)
+write_project('bike_power_v1', 'BIKE POWER V1', body, '../archive/kicad')
 
 # ================= TACH DOCK v2 =================
 BH = 36.5
@@ -338,7 +338,7 @@ ACTIVE_MODELS = {'J1': (XH2[0], 1.0, 90), 'J2': (XH2[0], 1.0, 90), 'R1': RES_H, 
                  'R3': (RES_H[0], 1.0, 90), 'F1': DISC, 'D2': DIO41_AU, 'D3': DIO15_AU,
                  'U1': ('models/bp5293n.wrl', 0.3937, 0), 'C2': CAP63, 'C3': CAP63,
                  'H1': ('models/hdr_h1.wrl', 0.3937, 0), 'H2': ('models/hdr_h2b.wrl', 0.3937, 0)}
-m4 = load_model('gen_pcb_v4.py')
+m4 = load_model('gen_dock.py')
 h1, h2 = m4['h1pos'], m4['h2pos']
 body = ''
 body += P('J1', 'XH-2P TACH IN', 'CONN_2P_H', [('1', 12, 3.6, 'TACH_IN'), ('2', 14.5, 3.6, 'GND')])
@@ -382,12 +382,12 @@ body += part_labels({'R1': '100k', 'D1': '3.3V', 'C1': '1nF', 'R3': '10k', 'U1':
                      'C2': '100uF/35V', 'C3': '100uF', 'D3': 'TVS'},
                     {'R1': (13, 29.95), 'D1': (25.1, 26), 'C1': (20.4, 24.9), 'R3': (25.3, 24.9),
                      'U1': (11.5, 24.3), 'C2': (6.9, 12.6), 'C3': (14.4, 11.6), 'D3': (3.9, 27.6)})
-write_project('tach_dock_v2', 'TACH DOCK V2', body)
-open(os.path.join(HERE, 'tach_dock_v2', 'models', 'hdr_h2b.wrl'), 'w').write(hdr_pins(CLASSES, 'HDR_H2B'))
+write_project('tach_dock', 'TACH DOCK V2', body)
+open(os.path.join(HERE, 'tach_dock', 'models', 'hdr_h2b.wrl'), 'w').write(hdr_pins(CLASSES, 'HDR_H2B'))
 from kicad_models import _box, _wrl, BLACK, GRAY, LEAD
 _bp = [_box(16.0, 7.2, 16.8, BLACK, 0, 3.6, 3.2 + 8.4),
        _box(16.1, 7.3, 1.2, GRAY, 0, 3.6, 3.8)]
 for _px in (-2.54, 0, 2.54):
     _bp.append(_box(0.64, 0.35, 3.2, LEAD, _px, 0, 1.6))
-open(os.path.join(HERE, 'tach_dock_v2', 'models', 'bp5293n.wrl'), 'w').write(_wrl(_bp))
+open(os.path.join(HERE, 'tach_dock', 'models', 'bp5293n.wrl'), 'w').write(_wrl(_bp))
 print('done')

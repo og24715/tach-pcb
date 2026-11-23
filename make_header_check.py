@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """1:1 overlay sheet to verify the dock header positions against the real
 Waveshare RP2040-LCD-1.28 board back (USB down). Geometry taken from
-gen_pcb_v4.py (tach_dock_v2): disc D36.5, header fields 27.00mm apart,
+gen_dock.py (tach_dock): disc D36.5, header fields 27.00mm apart,
 rows centred 1.65mm toward USB from disc centre, 1.27mm pitch."""
 import matplotlib
 matplotlib.use("PDF")
