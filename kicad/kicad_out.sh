@@ -3,7 +3,8 @@
 set -e
 K="flatpak run --command=kicad-cli org.kicad.KiCad"
 B=tach_dock.kicad_pcb
-$K pcb drc --severity-error --severity-warning -o drc_report.txt $B 2>&1 | tail -3
+# fill the GND pour and save it into the board before anything is plotted
+$K pcb drc --refill-zones --save-board --severity-error --severity-warning -o drc_report.txt $B 2>&1 | tail -3
 rm -f gerber/* tach_dock_kicad_gerber.zip
 $K pcb export gerbers -o gerber/ -l F.Cu,B.Cu,F.Mask,B.Mask,F.SilkS,B.SilkS,Edge.Cuts $B >/dev/null 2>&1
 $K pcb export drill -o gerber/ $B >/dev/null 2>&1

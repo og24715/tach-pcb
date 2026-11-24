@@ -71,12 +71,15 @@ PHOTO ESTIMATE. Before ordering, check it against the real board
   disc, heights within the 19.8mm the case assumes.
 - KiCad 10.0.8 (`kicad/kicad_out.sh`, run on omoikane): DRC **0 violations,
   0 unconnected pads, 0 footprint errors** (`kicad/tach_dock/drc_report.txt`);
-  Gerbers `kicad/tach_dock/tach_dock_kicad_gerber.zip`; renders
+  Gerbers and renders regenerated with the pour filled; renders
   `kicad/tach_dock/render*.png` with every 3D model sitting on its pads.
 - `assembly/` (docked 3D model with the Waveshare board) rebuilt on this
   layout: part positions/sizes taken from gen_dock.py. The connector
   pin-row fix did not move the housings, so the docked model stands.
-- Gerbers of this layout: `tach_dock_gerber.zip`.
+- **Order with `kicad/tach_dock/tach_dock_kicad_gerber.zip`.** Both copper layers
+  carry a GND pour (0.3mm clearance, thermal reliefs on GND pads) that KiCad
+  fills; the Gerbers `gen_dock.py` writes for itself have no pour and are no
+  longer tracked.
 - JLCPCB: 2-layer / 1.6mm / Ø36.5 round / 5 pcs / white (his choice
   2026-11-24). Check the
   uploader's viewer against `placement_dock.svg` before paying.

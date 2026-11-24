@@ -361,6 +361,12 @@ for (gx, gy, txt, sc) in m4['SILK_TEXT']: body += silk_text(gx, gy, txt, sc)
 for (gx, gy, w, h) in m4['SILK_BAR']:
     body += _sline(gx - w / 2, gy, gx + w / 2, gy, h) if w >= h else _sline(gx, gy - h / 2, gx, gy + h / 2, w)
 for (gx, gy, d) in m4['SILK_DOT']: body += gr_circle(gx, gy, d, 'F.SilkS', 0.1, 'solid')
+# GND pour on both faces. kicad_out.sh fills it (gen_dock.py's own Gerbers carry no pour).
+# The GND traces stay, so every GND pad is joined even where the pour is cut off.
+body += ('\t(zone\n\t\t(net "GND")\n\t\t(layers "F.Cu" "B.Cu")\n' f'\t\t(uuid "{uid()}")\n' '\t\t(hatch edge 0.5)\n'
+         '\t\t(connect_pads\n\t\t\t(clearance 0.3)\n\t\t)\n\t\t(min_thickness 0.25)\n\t\t(filled_areas_thickness no)\n'
+         '\t\t(fill yes\n\t\t\t(thermal_gap 0.4)\n\t\t\t(thermal_bridge_width 0.5)\n\t\t\t(island_removal_mode 0)\n\t\t)\n'
+         '\t\t(polygon\n\t\t\t(pts\n\t\t\t\t(xy -1 -1) (xy 37.5 -1) (xy 37.5 37.5) (xy -1 37.5)\n\t\t\t)\n\t\t)\n\t)\n')
 write_project('tach_dock', 'TACH DOCK', body)
 open(os.path.join(HERE, 'tach_dock', 'models', 'hdr_h2b.wrl'), 'w').write(hdr_pins(CLASSES, 'HDR_H2B'))
 from kicad_models import _box, _wrl, BLACK, GRAY, LEAD

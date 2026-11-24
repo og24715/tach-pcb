@@ -8,3 +8,4 @@ __pycache__/
 *.GBO
 *.GKO
 *.TXT
+/tach_dock_gerber.zip
