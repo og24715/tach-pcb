@@ -73,8 +73,10 @@ PHOTO ESTIMATE. Before ordering, check it against the real board
   0 unconnected pads, 0 footprint errors** (`kicad/tach_dock/drc_report.txt`);
   Gerbers `kicad/tach_dock/tach_dock_kicad_gerber.zip`; renders
   `kicad/tach_dock/render*.png` with every 3D model sitting on its pads.
-- **Not redone: `assembly/`** (docked 3D model with the Waveshare board) still
-  shows the previous layout; build123d is not installed where this was run.
+- `assembly/` (docked 3D model with the Waveshare board) rebuilt on this
+  layout: part positions/sizes taken from gen_dock.py. The connector
+  pin-row fix did not move the housings, so the docked model stands.
 - Gerbers of this layout: `tach_dock_gerber.zip`.
-- JLCPCB: 2-layer / 1.6mm / Ø36.5 round / 5 pcs / green. Check the
+- JLCPCB: 2-layer / 1.6mm / Ø36.5 round / 5 pcs / white (his choice
+  2026-11-24). Check the
   uploader's viewer against `placement_dock.svg` before paying.
