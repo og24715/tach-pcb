@@ -1,4 +1,5 @@
 # TACH DOCK V2 — docking carrier with bike power (RP2040-LCD-1.28)
+Handover notes for the next designer (Fable 5.2): RUNBOOK.md.
 
 Ø36.5mm disc that docks onto the back of the Waveshare board, same outline
 and header positions as TACH DOCK V1. Two circuits on one disc:
