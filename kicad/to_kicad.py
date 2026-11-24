@@ -35,6 +35,9 @@ CLASSES = {
  'AXIAL_10.16_V': {'1': (0, -5.08, 1.7, 0.9, False), '2': (0, 5.08, 1.7, 0.9, False)},
  'VERT_5.08': {'1': (0, -2.54, 1.7, 0.9, False), '2': (0, 2.54, 1.7, 0.9, False)},
  'SIP3_2.54': {'1': (-2.54, 0, 1.7, 0.9, False), '2': (0, 0, 1.7, 0.9, False), '3': (2.54, 0, 1.7, 0.9, False)},
+ 'AXIAL_7.62_H': {'1': (-3.81, 0, 1.7, 0.9, False), '2': (3.81, 0, 1.7, 0.9, False)},
+ 'DO41_V': {'1': (0, -2.54, 1.8, 1.0, False), '2': (0, 2.54, 1.8, 1.0, False)},
+ 'PTC_5.1_H': {'1': (-2.55, 0, 1.9, 1.0, False), '2': (2.55, 0, 1.9, 1.0, False)},
  'RADIAL_2.54': {'1': (0, -1.27, 1.7, 0.8, False), '2': (0, 1.27, 1.7, 0.8, False)},
  'RADIAL_3.5': {'1': (0, -1.75, 1.7, 0.8, False), '2': (0, 1.75, 1.7, 0.8, False)},
  'MH_3.2': {'': (0, 0, 3.2, 3.2, True)},
@@ -329,64 +332,33 @@ body += part_labels({'F1': 'PTC', 'D1': '1N4007', 'C1': '470uF', 'D2': 'TVS', 'U
                      'U1': (33, 5.9), 'C2': (48.5, 5.6)})
 write_project('bike_power_v1', 'BIKE POWER V1', body, '../archive/kicad')
 
-# ================= TACH DOCK v2 =================
+# ================= TACH DOCK =================
+# Parts, nets, routing and silk all come from ../gen_dock.py.
 BH = 36.5
-CAP8 = (f'{_3D}/Capacitor_THT.3dshapes/CP_Radial_D8.0mm_P3.50mm.step', 1.0, 0)
 DIO41_AU = (f'{_3D}/Diode_THT.3dshapes/D_DO-41_SOD81_P5.08mm_Vertical_AnodeUp.step', 1.0, 0)
-DIO15_AU = (f'{_3D}/Diode_THT.3dshapes/D_DO-15_P5.08mm_Vertical_AnodeUp.step', 1.0, 0)
-ACTIVE_MODELS = {'J1': (XH2[0], 1.0, 90), 'J2': (XH2[0], 1.0, 90), 'R1': RES_H, 'D1': DIO_V, 'C1': DISC,
-                 'R3': (RES_H[0], 1.0, 90), 'F1': DISC, 'D2': DIO41_AU, 'D3': DIO15_AU,
+RES_H762 = (f'{_3D}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.step', 1.0, 0)
+ACTIVE_MODELS = {'J1': (XH2[0], 1.0, 90), 'J2': (XH2[0], 1.0, 90), 'R1': (RES_H[0], 1.0, 90), 'D1': DIO_V, 'C1': DISC,
+                 'R3': RES_H762, 'F1': (DISC[0], 1.0, 90), 'D2': DIO41_AU, 'D3': DIO41_AU,
                  'U1': ('models/bp5293n.wrl', 0.3937, 0), 'C2': CAP63, 'C3': CAP63,
                  'H1': ('models/hdr_h1.wrl', 0.3937, 0), 'H2': ('models/hdr_h2b.wrl', 0.3937, 0)}
 m4 = load_model('gen_dock.py')
-h1, h2 = m4['h1pos'], m4['h2pos']
-body = ''
-body += P('J1', 'XH-2P TACH IN', 'CONN_2P_H', [('1', 12, 3.6, 'TACH_IN'), ('2', 14.5, 3.6, 'GND')])
-body += P('J2', 'XH-2P PWR IN', 'CONN_2P_H', [('1', 23.5, 3.6, 'VIN_RAW'), ('2', 26, 3.6, 'GND')])
-body += P('R1', '100k', 'AXIAL_10.16_H', [('1', 12, 29, 'TACH_IN'), ('2', 22.16, 29, 'NODE_A')])
-body += P('D1', 'ZENER 3.3V', 'VERT_5.08', [('1', 23.5, 29, 'NODE_A'), ('2', 23.5, 23.92, 'GND')])
-body += P('C1', '1nF', 'VERT_5.08', [('1', 26, 29, 'NODE_A'), ('2', 26, 23.92, 'GND')])
-body += P('R3', '10k', 'AXIAL_10.16_V', [('1', 28.5, 29, 'NODE_A'), ('2', 28.5, 18.84, 'GP15')])
-body += P('F1', 'PTC FUSE', 'VERT_5.08', [('1', 26, 14.08, 'MID'), ('2', 26, 9, 'VIN_RAW')])
-body += P('D2', '1N4007', 'VERT_5.08', [('1', 28.3, 14.08, 'MID'), ('2', 28.3, 9, 'VIN')])
-body += P('U1', 'BP5293-50', 'SIP3_2.54', [('1', 19.04, 15.5, 'VIN'), ('2', 21.58, 15.5, 'GND'), ('3', 24.12, 15.5, 'VSYS')])
-body += P('C2', '100uF 35V', 'RADIAL_2.54', [('1', 9.6, 18.77, 'VIN'), ('2', 9.6, 16.23, 'GND')])
-body += P('C3', '100uF', 'RADIAL_2.54', [('1', 18.5, 9, 'VSYS'), ('2', 18.5, 6.46, 'GND')])
-body += P('D3', 'TVS P4KE15A', 'VERT_5.08', [('1', 6.8, 25, 'GND'), ('2', 6.8, 19.92, 'VIN')])
-body += P('H1', 'HDR RIGHT', 'HDR_H1', [('3', *h1(3), 'NC_H1_3'), ('12', *h1(12), 'NC_H1_12'),
-                                        ('15', *h1(15), 'GP15'), ('20', *h1(20), 'GND')])
-body += P('H2', 'HDR LEFT', 'HDR_H2B', [('1', *h2(1), 'NC_H2_1'), ('10', *h2(10), 'NC_H2_10'),
-                                        ('18', *h2(18), 'VSYS'), ('19', *h2(19), 'GND')])
-for t in m4['T']: body += segment(t)
-for v in m4['V']: body += via(v)
-body += gr_circle(18.25, 18.25, 36.5, 'Edge.Cuts', 0.1)
-body += silk_text(9.0, 33.2, 'TACH DOCK V2', 0.17)
-body += silk_text(10.4, 1.2, 'TACH', 0.12)
-body += silk_text(23.2, 1.2, '12V', 0.12)
-body += gr_rect_frame(30.2, 10.0, 33.3, 23.2, 'F.SilkS', 0.25)
 def _sline(x0, y0, x1, y1, w=0.25):
     return (f'\t(gr_line\n\t\t(start {n2(x0)} {n2(BH - y0)})\n\t\t(end {n2(x1)} {n2(BH - y1)})\n'
             f'\t\t(stroke\n\t\t\t(width {n2(w)})\n\t\t\t(type solid)\n\t\t)\n'
             f'\t\t(layer "F.SilkS")\n\t\t(uuid "{uid()}")\n\t)\n')
-body += _sline(3.2, 10.0, 6.3, 10.0) + _sline(3.2, 23.2, 6.3, 23.2)
-body += _sline(3.2, 10.0, 3.2, 23.2) + _sline(6.3, 10.0, 6.3, 18.4)  # east side stops below D3's pad
-body += gr_circle(32.385, 9.55, 1.2, 'F.SilkS', 0.1, 'solid')
-body += gr_circle(2.55, 22.315, 1.2, 'F.SilkS', 0.1, 'solid')
-body += gr_circle(12, 5.9, 1.0, 'F.SilkS', 0.1, 'solid')
-body += gr_circle(23.5, 5.9, 1.0, 'F.SilkS', 0.1, 'solid')
-body += silk_text(8.4, 7.4, 'J1 1:SIG 2:GND', 0.13)
-body += silk_text(19.6, 6.4, 'J2 1:+12V 2:GND', 0.13)
-body += silk_text(7.5, 20.9, '+', 0.13)
-body += silk_text(15.9, 10.6, '+', 0.13)
-body += part_labels({'R1': '100k', 'D1': '3.3V', 'C1': '1nF', 'R3': '10k', 'U1': 'BP5293-50',
-                     'C2': '100uF/35V', 'C3': '100uF', 'D3': 'TVS'},
-                    {'R1': (13, 29.95), 'D1': (25.1, 26), 'C1': (20.4, 24.9), 'R3': (25.3, 24.9),
-                     'U1': (11.5, 24.3), 'C2': (6.9, 12.6), 'C3': (14.4, 11.6), 'D3': (3.9, 27.6)})
-write_project('tach_dock', 'TACH DOCK V2', body)
+body = ''
+for _ref, (_value, _cls, _pads) in m4['PARTS'].items(): body += P(_ref, _value, _cls, _pads)
+for t in m4['T']: body += segment(t)
+for v in m4['V']: body += via(v)
+body += gr_circle(18.25, 18.25, 36.5, 'Edge.Cuts', 0.1)
+for (gx, gy, txt, sc) in m4['SILK_TEXT']: body += silk_text(gx, gy, txt, sc)
+for (gx, gy, w, h) in m4['SILK_BAR']: body += _sline(gx - w / 2, gy, gx + w / 2, gy, h)
+for (gx, gy, d) in m4['SILK_DOT']: body += gr_circle(gx, gy, d, 'F.SilkS', 0.1, 'solid')
+write_project('tach_dock', 'TACH DOCK', body)
 open(os.path.join(HERE, 'tach_dock', 'models', 'hdr_h2b.wrl'), 'w').write(hdr_pins(CLASSES, 'HDR_H2B'))
 from kicad_models import _box, _wrl, BLACK, GRAY, LEAD
-_bp = [_box(16.0, 7.2, 16.8, BLACK, 0, 3.6, 3.2 + 8.4),
-       _box(16.1, 7.3, 1.2, GRAY, 0, 3.6, 3.8)]
+_bp = [_box(17.0, 7.2, 16.8, BLACK, -0.74, 1.85, 3.0 + 8.4),
+       _box(17.1, 7.3, 1.2, GRAY, -0.74, 1.85, 3.6)]
 for _px in (-2.54, 0, 2.54):
     _bp.append(_box(0.64, 0.35, 3.2, LEAD, _px, 0, 1.6))
 open(os.path.join(HERE, 'tach_dock', 'models', 'bp5293n.wrl'), 'w').write(_wrl(_bp))

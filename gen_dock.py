@@ -1,123 +1,127 @@
 #!/usr/bin/env python3
-"""TACH DOCK v2 -- docking carrier for Waveshare RP2040-LCD-1.28:
-tach input circuit (v1 topology) + bike power (PTC + 1N4007 + TVS +
-100uF + BP5293-50 -> 5V into the board's VSYS header pin, no USB cable).
-Disc D36.5, same outline/headers as dock v1. Selective drilling as v1;
-VSYS = H2-18, GND = H2-19 + H1-20 (H2-20 dropped: its pad would touch
-H2-18's). C2 is 100uF/35V D6.3: a 220uF D8 can does not fit between the
-H2 header field and the BP5293 body (verified in the 3D render,
-2026-11-22 rev2: U1/F1/D2 shifted +2.54 east, C2 shrunk to D6.3).
-Frame: origin at square corner, disc centre (18.25,18.25),
-USB toward -y. Parts face = F.Cu side (away from the Waveshare board).
+"""TACH DOCK -- docking carrier for Waveshare RP2040-LCD-1.28, laid out
+from RUNBOOK.md: tach input (J1 -> R1 -> node A [D1, C1] -> R3 -> GP15)
++ bike power (J2 -> F1 -> D2 -> VIN [D3, C2] -> U1 BP5293-50 -> VSYS).
+Frame: origin at square corner, disc centre (18.25,18.25), USB toward -y.
+Parts face = F.Cu (away from the Waveshare board).
+Bands south -> north: J2/J1 at the USB rim, F1 lying E-W, C3/C2 cans,
+D3/D2 standing, U1 across the north cap; tach parts in the east column.
 """
 import math, os, zipfile
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 NAME = "tach_dock"
 CX, CY, R = 18.25, 18.25, 18.25
+HDR_OFFSET = 1.65   # header row centre toward USB: photo estimate (RUNBOOK open item 1), swap in the measured value
+MAX_HEIGHT = 19.8   # below the parts face; the case assumes this (RUNBOOK)
 
 P = []   # pads: (x, y, net, radius, drill_tool)
-def pad(x, y, net, r=0.85, tool=2): P.append((x, y, net, r, tool))
 T = []   # traces: (x1,y1,x2,y2,w,net,layer)
 def tr(x1, y1, x2, y2, w, net, layer='B'): T.append((x1, y1, x2, y2, w, net, layer))
-V = [(29.6, 23.92, 'GND'), (23.9, 10.75, 'VSYS'), (8.6, 6.6, 'GND'),
-     (17, 9.3, 'VSYS'), (20, 27.2, 'GND')]  # vias r0.75 drill 0.8
+V = []   # vias (x, y, net): none needed
+PARTS = {}  # ref -> (value, kicad footprint class, [(num, x, y, net)])
+def part(ref, value, cls, pads, r=0.85, tool=2):
+    PARTS[ref] = (value, cls, pads)
+    for (num, x, y, net) in pads: P.append((x, y, net, r, tool))
+BODY = []  # real part outlines: (ref, x0, y0, x1, y1, corner_radius, height); a circle is a zero-size rect + radius
+def body(ref, x0, y0, x1, y1, r, h): BODY.append((ref, x0, y0, x1, y1, r, h))
 
-# ---- header holes (selective drilling, as v1) ----
-ROW0 = 10.885
+# ---- header holes (8 drilled; a full 1.27mm field is not manufacturable) ----
+ROW0 = CY - HDR_OFFSET - 4.5 * 1.27
 def h1pos(p):
     k = (p - 1) // 2
     return (32.385 if p % 2 else 31.115), ROW0 + k * 1.27
 def h2pos(p):
     k = (19 - p) // 2 if p % 2 else (20 - p) // 2
     return (4.115 if p % 2 else 5.385), ROW0 + k * 1.27
-for p in (3, 12):   # H1 mechanical dummies
-    x, y = h1pos(p); pad(x, y, f'NC_H1_{p}', 0.65, 1)
-x, y = h1pos(15); pad(x, y, 'GP15', 0.65, 1)
-x, y = h1pos(20); pad(x, y, 'GND', 0.65, 1)
-for p in (1, 10):   # H2 mechanical dummies
-    x, y = h2pos(p); pad(x, y, f'NC_H2_{p}', 0.65, 1)
-x, y = h2pos(18); pad(x, y, 'VSYS', 0.65, 1)   # 5V in from U1 output
-x, y = h2pos(19); pad(x, y, 'GND', 0.65, 1)
+part('H1', 'HDR RIGHT', 'HDR_H1', [('3', *h1pos(3), 'NC_H1_3'), ('12', *h1pos(12), 'NC_H1_12'),
+                                   ('15', *h1pos(15), 'GP15'), ('20', *h1pos(20), 'GND')], 0.65, 1)
+part('H2', 'HDR LEFT', 'HDR_H2B', [('1', *h2pos(1), 'NC_H2_1'), ('10', *h2pos(10), 'NC_H2_10'),
+                                   ('18', *h2pos(18), 'VSYS'), ('19', *h2pos(19), 'GND')], 0.65, 1)
+GPX, GPY = h1pos(15); G20X, G20Y = h1pos(20); VSX, VSY = h2pos(18); G19X, G19Y = h2pos(19)
 
-# ---- tach circuit (v1 topology, top band) ----
-pad(12, 3.6, 'TACH_IN'); pad(14.5, 3.6, 'GND')            # J1 JST-XH 2P at rim
-pad(12, 29, 'TACH_IN'); pad(22.16, 29, 'NODE_A')          # R1 100k
-pad(23.5, 29, 'NODE_A'); pad(23.5, 23.92, 'GND')          # D1 zener 3.3V (cathode top)
-pad(26, 29, 'NODE_A'); pad(26, 23.92, 'GND')              # C1 1nF
-pad(28.5, 29, 'NODE_A'); pad(28.5, 18.84, 'GP15')         # R3 10k
-tr(12, 3.6, 12.8, 5.4, 0.7, 'TACH_IN')                    # input riser (B, jogged east for C2 room)
-tr(12.8, 5.4, 12.8, 26.6, 0.7, 'TACH_IN')
-tr(12.8, 26.6, 12, 29, 0.7, 'TACH_IN')
-tr(22.16, 29, 28.5, 29, 0.7, 'NODE_A')                    # node A rail
-tr(23.5, 23.92, 29.6, 23.92, 1.0, 'GND')                  # GND stub to via
-tr(29.6, 23.92, 29.6, 22.315, 0.5, 'GND', 'F')            # GND jog to H1-20
-tr(29.6, 22.315, 31.115, 22.315, 0.5, 'GND', 'F')
-tr(28.5, 18.84, 30.6, 18.84, 0.6, 'GP15')                 # GP15 escape (short, direct)
-tr(30.6, 18.84, 30.6, 19.775, 0.6, 'GP15')
-tr(30.6, 19.775, 32.385, 19.775, 0.6, 'GP15')
+# ---- connectors at the USB rim (JST-XH B2B: 7.4 x 5.75, pin row 2.35 from the south face) ----
+part('J2', 'XH-2P +12V', 'CONN_2P_H', [('1', 13.15, 4.3, 'VIN_RAW'), ('2', 15.65, 4.3, 'GND')])
+part('J1', 'XH-2P TACH', 'CONN_2P_H', [('1', 20.85, 4.3, 'TACH_IN'), ('2', 23.35, 4.3, 'GND')])
+body('J2', 10.7, 1.95, 18.1, 7.7, 0, 7.0)
+body('J1', 18.4, 1.95, 25.8, 7.7, 0, 7.0)
 
-# ---- power circuit ----
-pad(23.5, 3.6, 'VIN_RAW'); pad(26, 3.6, 'GND')            # J2 JST-XH 2P at rim (key +12V)
-pad(26, 9, 'VIN_RAW'); pad(26, 14.08, 'MID')              # F1 PTC polyfuse
-pad(28.3, 14.08, 'MID'); pad(28.3, 9, 'VIN')              # D2 1N4007 vertical (cathode = VIN, south)
-pad(19.04, 15.5, 'VIN'); pad(21.58, 15.5, 'GND'); pad(24.12, 15.5, 'VSYS')  # U1 BP5293-50
-pad(9.6, 18.77, 'VIN'); pad(9.6, 16.23, 'GND')            # C2 100uF/35V D6.3 (+ north)
-pad(18.5, 9, 'VSYS'); pad(18.5, 6.46, 'GND')              # C3 100uF (+ north; - pad merges into GND bus)
-pad(6.8, 19.92, 'VIN'); pad(6.8, 25, 'GND')               # D3 TVS P4KE15A vertical (band = VIN, south)
-# VIN_RAW: J2 -> F1 (F)
-tr(23.5, 3.6, 23.5, 9, 1.0, 'VIN_RAW', 'F')
-tr(23.5, 9, 26, 9, 1.0, 'VIN_RAW', 'F')
-# MID: F1 -> D2 (B)
-tr(26, 14.08, 28.3, 14.08, 0.7, 'MID')
-# VIN: D2 -> F run west -> drop into U1; F column west to C2+ / D3
-tr(28.3, 9, 28.5, 9, 1.0, 'VIN', 'F')
-tr(28.5, 9, 28.5, 12.4, 1.0, 'VIN', 'F')
-tr(28.5, 12.4, 13, 12.4, 1.0, 'VIN', 'F')
-tr(19.04, 12.4, 19.04, 15.5, 1.0, 'VIN', 'F')
-tr(13, 12.4, 13, 15.5, 1.0, 'VIN', 'F')
-tr(13, 15.5, 13, 19.25, 0.8, 'VIN', 'F')
-tr(13, 19.25, 6.8, 19.25, 0.8, 'VIN', 'F')
-tr(9.6, 19.25, 9.6, 18.77, 0.8, 'VIN', 'F')
-tr(6.8, 19.25, 6.8, 19.92, 0.8, 'VIN', 'F')
-# VSYS: U1 -> B stub west -> via -> F run west -> VSYS hole; C3+ via B jog
-tr(24.12, 15.5, 23.9, 14.9, 0.8, 'VSYS')
-tr(23.9, 14.9, 23.9, 10.75, 0.8, 'VSYS')
-tr(23.9, 10.75, 7.1, 10.75, 0.8, 'VSYS', 'F')
-tr(7.1, 10.75, 7.1, 14.5, 0.8, 'VSYS', 'F')
-tr(7.1, 14.5, 5.385, 14.5, 0.8, 'VSYS', 'F')
-tr(5.385, 14.5, 5.385, 12.155, 0.8, 'VSYS', 'F')
-tr(18.5, 9, 17, 9, 0.6, 'VSYS')
-tr(17, 9, 17, 9.3, 0.6, 'VSYS')
-tr(17, 9.3, 13, 9.3, 0.6, 'VSYS', 'F')
-tr(13, 9.3, 13, 10.75, 0.6, 'VSYS', 'F')
-# GND: south bus (B) -- J2 drop, U1 scenic drop, J1 drop
-tr(26, 3.6, 26, 6.6, 1.0, 'GND')
-tr(26, 6.6, 14.5, 6.6, 1.0, 'GND')
-tr(14.5, 3.6, 14.5, 6.6, 1.0, 'GND')
-tr(21.58, 15.5, 21.58, 13.85, 1.0, 'GND')
-tr(21.58, 13.85, 14, 13.85, 1.0, 'GND')
-tr(14, 13.85, 14, 6.6, 1.0, 'GND')
-# GND: H2-19 feed (B diagonal direct from the PTH pad) -> west column -> bus
-tr(4.115, 10.885, 8.6, 8.0, 1.0, 'GND')
-tr(8.6, 8.0, 8.6, 6.6, 1.0, 'GND')
-# GND: C2- stub + west column down (B); the column bottom hops to F via
-# (8.6,6.6) to cross over the B TACH_IN riser, F bridge -> J1 GND pad -> bus
-tr(9.6, 16.23, 8.6, 16.23, 0.8, 'GND')
-tr(8.6, 16.23, 8.6, 13.8, 0.8, 'GND')
-tr(8.6, 13.8, 8.6, 8.0, 0.8, 'GND')
-tr(8.6, 6.6, 14.5, 6.6, 1.0, 'GND', 'F')
-tr(14.5, 6.6, 14.5, 3.6, 1.0, 'GND', 'F')
-# GND: D3 over the top (F) -> via -> B into the top stub
-tr(6.8, 25, 10, 25, 0.8, 'GND', 'F')
-tr(10, 25, 10, 27.2, 0.8, 'GND', 'F')
-tr(10, 27.2, 20, 27.2, 0.8, 'GND', 'F')
-tr(20, 27.2, 20, 23.92, 0.8, 'GND')
-tr(20, 23.92, 23.5, 23.92, 0.8, 'GND')
-# GND: bridge from the top stub down to U1 GND (B) -- joins the two GND areas on-board
-tr(23.5, 23.92, 23.5, 20, 0.8, 'GND')
-tr(23.5, 20, 21.58, 20, 0.8, 'GND')
-tr(21.58, 20, 21.58, 15.5, 0.8, 'GND')
+# ---- power ----
+# F1 MF-RX135/72: disc D12.26 x 3.1 standing on a 5.1 pitch, 18.26 tall, lead D0.81 -> 1.0 drill
+part('F1', 'PTC MF-RX135/72', 'PTC_5.1_H', [('1', 10.18, 9.7, 'VIN_RAW'), ('2', 15.28, 9.7, 'MID')], 0.95, 1)
+body('F1', 6.6, 8.15, 18.86, 11.25, 0, 18.26)
+# DO-41 standing, body on the south (cathode) pad; lead up to D0.86 -> 1.0 drill
+part('D3', 'TVS P4KE15A', 'DO41_V', [('1', 8.6, 24.68, 'GND'), ('2', 8.6, 19.6, 'VIN')], 0.9, 1)
+part('D2', '1N4007', 'DO41_V', [('1', 12.6, 24.68, 'MID'), ('2', 12.6, 19.6, 'VIN')], 0.9, 1)
+for ref, x in (('D3', 8.6), ('D2', 12.6)):
+    body(ref, x, 19.6, x, 19.6, 1.35, 9.0); body(ref, x, 24.68, x, 24.68, 0.45, 9.0)
+part('C3', '100uF 16V', 'RADIAL_2.54', [('1', 10, 16.07, 'VSYS'), ('2', 10, 13.53, 'GND')])
+part('C2', '100uF 35V', 'RADIAL_2.54', [('1', 16.8, 16.07, 'VIN'), ('2', 16.8, 13.53, 'GND')])
+body('C3', 10, 14.8, 10, 14.8, 3.15, 11.5); body('C2', 16.8, 14.8, 16.8, 14.8, 3.15, 11.5)
+# U1 BP5293-50 (datasheet Fig.31): 17.0 wide with pin 1 6.7 from the west edge,
+# 7.2 thick = 1.75 on the marking (south) side of the pins + 5.45 north.
+# Height uses the RUNBOOK figure (3.0 float + 16.8).
+part('U1', 'BP5293-50', 'SIP3_2.54', [('1', 16.8, 28.3, 'VIN'), ('2', 19.34, 28.3, 'GND'), ('3', 21.88, 28.3, 'VSYS')])
+body('U1', 16.8 - 6.7, 28.3 - 1.75, 16.8 - 6.7 + 17.0, 28.3 + 5.45, 0, 3.0 + 16.8)
+
+# ---- tach input (east column) ----
+part('R1', '100k', 'AXIAL_10.16_V', [('1', 21.9, 19.56, 'NODE_A'), ('2', 21.9, 9.4, 'TACH_IN')])
+body('R1', 20.65, 11.33, 23.15, 17.63, 0, 2.5)
+part('D1', 'ZENER 3.3V', 'VERT_5.08', [('1', 24.6, 19.56, 'NODE_A'), ('2', 24.6, 14.48, 'GND')])
+body('D1', 24.6, 14.48, 24.6, 19.56, 0.95, 7.0)
+part('C1', '1nF', 'VERT_5.08', [('1', 27.5, 19.56, 'NODE_A'), ('2', 27.5, 14.48, 'GND')])
+body('C1', 26.0, 14.52, 29.0, 19.52, 0, 6.0)
+part('R3', '10k', 'AXIAL_7.62_H', [('1', 21.2, 23.2, 'NODE_A'), ('2', 28.82, 23.2, 'GP15')])
+body('R3', 21.86, 21.95, 28.16, 24.45, 0, 2.5)
+
+# ---- routing: F = parts face, B = Waveshare face ----
+tr(13.15, 4.3, 13.15, 6.73, 1.0, 'VIN_RAW', 'F')          # J2-1 -> F1
+tr(13.15, 6.73, 10.18, 9.7, 1.0, 'VIN_RAW', 'F')
+tr(15.28, 9.7, 14.4, 10.58, 0.8, 'MID')                   # F1 -> D2 anode, up between the two cans
+tr(14.4, 10.58, 14.4, 24.68, 0.8, 'MID')
+tr(14.4, 24.68, 12.6, 24.68, 0.8, 'MID')
+tr(8.6, 19.6, 16.8, 19.6, 1.0, 'VIN', 'F')                # D3/D2 cathodes -> VIN column
+tr(16.8, 16.07, 16.8, 28.3, 1.0, 'VIN', 'F')              # C2+ -> U1-1
+tr(21.88, 28.3, 21.88, 26.4, 0.8, 'VSYS')                 # U1-3 -> west -> C3+ / H2-18
+tr(21.88, 26.4, 6.9, 26.4, 0.8, 'VSYS')
+tr(6.9, 26.4, 6.9, 15.2, 0.8, 'VSYS')
+tr(6.9, 15.2, VSX, 15.2 - (6.9 - VSX), 0.8, 'VSYS')
+tr(VSX, 15.2 - (6.9 - VSX), VSX, VSY, 0.8, 'VSYS')
+tr(6.9, 16.07, 10, 16.07, 0.8, 'VSYS')
+tr(8.2, 12.0, 27.5, 12.0, 1.0, 'GND', 'F')                # GND bus under the cans
+for x, y in ((10, 13.53), (16.8, 13.53), (24.6, 14.48), (27.5, 14.48)):
+    tr(x, y, x, 12.0, 1.0, 'GND', 'F')
+tr(19.34, 28.3, 19.34, 12.0, 1.0, 'GND', 'F')             # U1-2 spine
+tr(8.2, 12.0, 6.6, 10.2, 0.8, 'GND', 'F')                 # -> H2-19
+tr(6.6, 10.2, G19X, G19Y, 0.8, 'GND', 'F')
+tr(8.6, 24.68, 10.6, 26.68, 0.8, 'GND', 'F')              # D3 anode: loop north of the U1 pins
+tr(10.6, 26.68, 10.6, 29.2, 0.8, 'GND', 'F')
+tr(10.6, 29.2, 11.5, 30.1, 0.8, 'GND', 'F')
+tr(11.5, 30.1, 19.34, 30.1, 0.8, 'GND', 'F')
+tr(19.34, 30.1, 19.34, 28.3, 0.8, 'GND', 'F')
+tr(27.5, 14.48, 29.3, 16.28, 0.8, 'GND', 'F')             # -> H1-20
+tr(29.3, 16.28, 29.3, 20.5, 0.8, 'GND', 'F')
+tr(29.3, 20.5, G20X, G20Y, 0.8, 'GND', 'F')
+tr(15.65, 4.3, 15.65, 6.6, 1.0, 'GND')                    # J2-2 / J1-2 -> D1 anode
+tr(15.65, 6.6, 23.35, 6.6, 1.0, 'GND')
+tr(23.35, 4.3, 23.35, 6.6, 1.0, 'GND')
+tr(23.35, 6.6, 24.6, 7.85, 1.0, 'GND')
+tr(24.6, 7.85, 24.6, 14.48, 1.0, 'GND')
+tr(20.85, 4.3, 20.85, 8.35, 0.7, 'TACH_IN', 'F')          # J1-1 -> R1
+tr(20.85, 8.35, 21.9, 9.4, 0.7, 'TACH_IN', 'F')
+tr(21.9, 19.56, 27.5, 19.56, 0.7, 'NODE_A')               # node A rail
+tr(21.2, 23.2, 21.2, 20.26, 0.7, 'NODE_A')
+tr(21.2, 20.26, 21.9, 19.56, 0.7, 'NODE_A')
+tr(28.82, 23.2, 29.6, 22.42, 0.6, 'GP15')                 # R3 -> H1-15
+tr(29.6, 22.42, 29.6, GPY, 0.6, 'GP15')
+tr(29.6, GPY, GPX, GPY, 0.6, 'GP15')
+
+# ---- silk: orientation marks only (placement_dock.svg is the assembly map) ----
+SILK_TEXT = [(13.95, 34.4, 'TACH DOCK', 0.16), (7.4, 6.3, '12V', 0.15), (26.3, 6.3, 'TACH', 0.15),
+             (10.9, 17.2, '+', 0.15), (17.6, 17.2, '+', 0.15)]          # + = north pad of C3 / C2
+SILK_BAR = [(8.6, 18.25, 2.0, 0.3), (12.6, 18.25, 2.0, 0.3),            # cathode side of D3 / D2 (south)
+            (24.6, 20.85, 2.0, 0.3)]                                    # cathode side of D1 (north)
+SILK_DOT = [(13.15, 6.0, 1.0), (20.85, 6.0, 1.0)]                       # J2 / J1 pin 1
 
 # ---------------- self-check ----------------
 def pt_seg(px, py, x1, y1, x2, y2):
@@ -154,7 +158,43 @@ for t in T:  # trace edge vs disc edge (sampled)
         x = t[0] + (t[2] - t[0]) * s / 20; y = t[1] + (t[3] - t[1]) * s / 20
         if math.hypot(x - CX, y - CY) + t[4] / 2 > R - 0.1:
             errs.append(f"trace-edge {t[5]} near ({x:.1f},{y:.1f})"); break
-print("SELF-CHECK:", "OK - all clearances >= 0.3mm" if not errs else "FAIL")
+# connectivity: every pad of a net must be joined by that net's traces
+grp = list(range(len(P) + len(T)))
+def find(i):
+    while grp[i] != i: i = grp[i]
+    return i
+for ti, t in enumerate(T):
+    for pi, p in enumerate(P):  # a pad anywhere on the trace is joined (THT: both layers)
+        if p[2] == t[5] and pt_seg(p[0], p[1], *t[:4]) < 0.05: grp[find(pi)] = find(len(P) + ti)
+    for oi, o in enumerate(T):
+        if oi != ti and o[5] == t[5] and o[6] == t[6] and min(pt_seg(t[0], t[1], *o[:4]), pt_seg(t[2], t[3], *o[:4])) < 0.05:
+            grp[find(len(P) + oi)] = find(len(P) + ti)
+for net in sorted({p[2] for p in P if not p[2].startswith('NC_')}):
+    if len({find(pi) for pi, p in enumerate(P) if p[2] == net}) != 1:
+        errs.append(f"unconnected net {net}")
+# real part outlines: body-body, body-edge, body vs header pins, height
+def bdist(a, b):
+    dx = max(a[1] - b[3], b[1] - a[3], 0); dy = max(a[2] - b[4], b[2] - a[4], 0)
+    return math.hypot(dx, dy) - a[5] - b[5]
+for i in range(len(BODY)):
+    a = BODY[i]
+    for b in BODY[i + 1:]:
+        if a[0] != b[0] and bdist(a, b) < 0.3 - 1e-9: errs.append(f"body-body {a[0]} vs {b[0]}: {bdist(a, b):.2f}")
+    for (x, y, n, r, t) in P[:8]:  # header pin + solder fillet
+        if bdist(a, ('pin', x, y, x, y, r, 0)) < 0.3: errs.append(f"body-pin {a[0]} vs header ({x},{y})")
+    if max(math.hypot(x - CX, y - CY) for x in (a[1], a[3]) for y in (a[2], a[4])) + a[5] > R - 0.2:
+        errs.append(f"body-edge {a[0]}")
+    if a[6] > MAX_HEIGHT: errs.append(f"height {a[0]} {a[6]} > {MAX_HEIGHT}")
+# silk must stay off the pad mask openings and inside the disc
+silk_boxes = [(x, y, x + 6 * sc * len(s) - sc, y + 7 * sc) for (x, y, s, sc) in SILK_TEXT]
+silk_boxes += [(x - w / 2, y - h / 2, x + w / 2, y + h / 2) for (x, y, w, h) in SILK_BAR]
+silk_boxes += [(x - d / 2, y - d / 2, x + d / 2, y + d / 2) for (x, y, d) in SILK_DOT]
+for sb in silk_boxes:
+    for (x, y, n, r, t) in P:
+        if bdist(('silk', *sb, 0, 0), ('pad', x, y, x, y, r + 0.2, 0)) < 0.05: errs.append(f"silk {sb} on pad ({x},{y})")
+    if max(math.hypot(x - CX, y - CY) for x in (sb[0], sb[2]) for y in (sb[1], sb[3])) > R - 0.3:
+        errs.append(f"silk-edge {sb}")
+print("SELF-CHECK:", "OK - copper/body clearances >= 0.3mm, all nets connected" if not errs else "FAIL")
 for e in errs: print("  !!", e)
 if errs: raise SystemExit(1)
 
@@ -220,32 +260,18 @@ def text(x, y, s, scale=0.16):
 
 def layer_silk():
     s = HDR
-    s += text(9.0, 33.2, "TACH DOCK V2", 0.17)
-    s += text(10.4, 1.2, "TACH", 0.12)
-    s += text(23.2, 1.2, "12V", 0.12)
-    for (fx0, fx1) in ((3.2, 6.3), (30.2, 33.3)):  # header field outlines
-        s += poly(rect((fx0 + fx1) / 2, 10.0, fx1 - fx0, 0.25))
-        s += poly(rect((fx0 + fx1) / 2, 23.2, fx1 - fx0, 0.25))
-        s += poly(rect(fx0, 16.6, 0.25, 13.45))
-        ey = 18.4 if fx1 < 10 else 23.2  # H2 east line stops below the D3 pad
-        s += poly(rect(fx1, (10.0 + ey) / 2, 0.25, ey - 10.0))
-    s += circle(32.385, 10.885, 1.6)  # H1 pin-1 position dot
-    s += circle(4.115, 22.315, 1.6)   # H2 pin-1 position dot
-    s += circle(12, 5.9, 1.0)         # J1 pin-1 dot (SIG)
-    s += circle(23.5, 5.9, 1.0)       # J2 pin-1 dot (+12V)
+    for (x, y, t, sc) in SILK_TEXT: s += text(x, y, t, sc)
+    for (x, y, w, h) in SILK_BAR: s += poly(rect(x, y, w, h))
+    for (x, y, d) in SILK_DOT: s += circle(x, y, d)
     return s + "M02*\n"
 def layer_edge():
     pts = [(CX + R * math.cos(math.radians(a)), CY + R * math.sin(math.radians(a))) for a in range(0, 360, 5)]
     return HDR + poly(pts) + "M02*\n"
 def drill_file():
-    lines = ["M48", "METRIC,TZ,000.000", "T1C1.000", "T2C0.900", "T3C0.800", "%", "G90", "G05", "T1"]
-    for (x, y, n, r, t) in P:
-        if t == 1: lines.append(f"X{x:.3f}Y{y:.3f}")
-    lines.append("T2")
-    for (x, y, n, r, t) in P:
-        if t == 2: lines.append(f"X{x:.3f}Y{y:.3f}")
-    lines.append("T3")
-    for (x, y, n) in V: lines.append(f"X{x:.3f}Y{y:.3f}")
+    lines = ["M48", "METRIC,TZ,000.000", "T1C1.000", "T2C0.900", "%", "G90", "G05"]
+    for tool in (1, 2):
+        lines.append(f"T{tool}")
+        lines += [f"X{x:.3f}Y{y:.3f}" for (x, y, n, r, t) in P if t == tool]
     lines += ["T0", "M30"]
     return "\n".join(lines) + "\n"
 files = {f"{NAME}.GTL": layer_copper('F'), f"{NAME}.GBL": layer_copper('B'),
@@ -256,3 +282,23 @@ zip_path = os.path.join(OUT, f"{NAME}_gerber.zip")
 with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as z:
     for fn, data in files.items(): z.writestr(fn, data)
 print("wrote", zip_path)
+
+# ---------------- placement map (parts face, real outlines) ----------------
+def svg_placement():
+    k = 20; Y = lambda y: (2 * CY - y) * k
+    col = {'F': '#d9534f', 'B': '#4a90d9'}
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{2 * CX * k}" height="{2 * CY * k}" font-family="Helvetica" font-size="13">',
+         f'<circle cx="{CX * k}" cy="{CY * k}" r="{R * k}" fill="#0b5d1e"/>']
+    for layer in 'BF':
+        for (x1, y1, x2, y2, w, n, l) in T:
+            if l == layer: s.append(f'<line x1="{x1 * k}" y1="{Y(y1)}" x2="{x2 * k}" y2="{Y(y2)}" stroke="{col[l]}" stroke-width="{w * k}" stroke-linecap="round" opacity="0.8"/>')
+    for (x, y, n, r, t) in P: s.append(f'<circle cx="{x * k}" cy="{Y(y)}" r="{r * k}" fill="#e8c33a" stroke="black"/>')
+    for (ref, x0, y0, x1, y1, r, h) in BODY:
+        s.append(f'<rect x="{(x0 - r) * k}" y="{Y(y1 + r)}" width="{(x1 - x0 + 2 * r) * k}" height="{(y1 - y0 + 2 * r) * k}" rx="{r * k}" fill="white" fill-opacity="0.25" stroke="white" stroke-width="2"/>')
+    for ref, (value, cls, pads) in PARTS.items():
+        x = sum(p[1] for p in pads) / len(pads); y = sum(p[2] for p in pads) / len(pads)
+        s.append(f'<text x="{x * k}" y="{Y(y)}" fill="white" text-anchor="middle" stroke="black" stroke-width="3" paint-order="stroke">{ref} {value}</text>')
+    s.append(f'<text x="{CX * k}" y="{Y(0.4)}" fill="black" text-anchor="middle">USB side / red = F (parts face), blue = B</text></svg>')
+    return "\n".join(s)
+open(os.path.join(OUT, "placement_dock.svg"), 'w').write(svg_placement())
+print("wrote placement_dock.svg")

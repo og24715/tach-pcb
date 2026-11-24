@@ -1,53 +1,9 @@
 #!/usr/bin/env python3
-"""TACH DOCK V2 schematic + placement (matplotlib, style of draw_docs2.py)."""
+"""TACH DOCK schematic (matplotlib). The placement map is placement_dock.svg from gen_dock.py."""
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, Rectangle
-
-# ---------- placement ----------
-def placement(size, parts, conns, title, fname, disc=False):
-    fig, ax = plt.subplots(figsize=size)
-    if disc:
-        ax.add_patch(Circle((18.25, 18.25), 18.25, facecolor='#0b5d1e', edgecolor='white', lw=2))
-        ax.set_xlim(-2, 38.5); ax.set_ylim(-2, 38.5)
-    else:
-        ax.add_patch(Rectangle((0, 0), 72, 42, facecolor='#0b5d1e', edgecolor='white', lw=2))
-        ax.set_xlim(-2, 74); ax.set_ylim(-2, 44)
-    for (x, y) in conns:
-        ax.add_patch(Circle((x, y), 0.85, facecolor='#e8c33a', edgecolor='black', lw=0.4))
-    for (ref, val, x1, y1, x2, y2, kind, lox, loy) in parts:
-        ax.plot([x1, x2], [y1, y2], color='white', lw=1.0, alpha=0.55)
-        for (x, y) in ((x1, y1), (x2, y2)):
-            ax.add_patch(Circle((x, y), 0.85, facecolor='#e8c33a', edgecolor='black', lw=0.4))
-        mx, my = (x1 + x2) / 2 + lox, (y1 + y2) / 2 + loy
-        c = '#ffd76a' if kind == 'zener' else 'white'
-        w = 'bold' if kind == 'zener' else 'normal'
-        extra = '\n(band = signal side)' if kind == 'zener' else ''
-        ax.annotate(f'{ref} {val}{extra}', (mx, my), color=c, fontsize=7.5, ha='center', weight=w)
-    ax.set_aspect('equal'); ax.axis('off'); ax.set_title(title, color='white', fontsize=11)
-    fig.patch.set_facecolor('#222')
-    plt.tight_layout(); plt.savefig(fname, dpi=150, facecolor='#222'); plt.close()
-    print('wrote', fname)
-
-dock_parts = [
- ('R1', '100k', 12, 29, 22.16, 29, 'r', 0, 2.8),
- ('D1', 'ZENER 3.3V', 23.5, 29, 23.5, 23.92, 'zener', -5.4, 0),
- ('C1', '1nF', 26, 29, 26, 23.92, 'c', 3.6, 1.2),
- ('R3', '10k', 28.5, 29, 28.5, 18.84, 'r', 3.8, 0),
- ('F1', 'PTC FUSE', 26, 9, 26, 14.08, 'r', 4.6, 0),
- ('D2', '1N4007 (band = south)', 28.3, 9, 28.3, 14.08, 'r', 0, -4.2),
- ('U1', 'BP5293-50', 19.04, 15.5, 24.12, 15.5, 'r', 0, 3.4),
- ('C2', '100uF 35V', 9.6, 18.77, 9.6, 16.23, 'c', -0.6, -4.8),
- ('C3', '100uF', 18.5, 9, 18.5, 6.46, 'c', -5.6, 0),
- ('D3', 'TVS P4KE15A', 6.8, 19.92, 6.8, 25, 'zener', 0, 3.8),
-]
-dock_conns = [(12, 3.6), (14.5, 3.6), (23.5, 3.6), (26, 3.6),
-               (32.385, 12.155), (31.115, 17.235), (32.385, 19.775), (31.115, 22.315),
-               (4.115, 22.315), (5.385, 17.235), (5.385, 12.155), (4.115, 10.885),
-               (21.58, 15.5)]
-placement((7.5, 7.5), dock_parts, dock_conns,
-          'TACH DOCK V2 - placement (small rings = header pins)', 'placement_dock.png', disc=True)
 
 # ---------- schematic ----------
 def wire(ax, x1, y1, x2, y2): ax.plot([x1, x2], [y1, y2], 'k-', lw=1.2)

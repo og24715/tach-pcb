@@ -1,0 +1,85 @@
+(footprint "AXIAL_7.62_H"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "TachPCB generated footprint AXIAL_7.62_H")
+	(tags "tachpcb")
+		(property "Reference" "REF**"
+			(at 0 -3.4)
+			(layer "F.Fab")
+			(uuid "4de51a15-d91e-4282-9253-21a4e306f9a7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "AXIAL_7.62_H"
+			(at 0 3.4)
+			(layer "F.Fab")
+			(uuid "56d5ffea-6346-441a-9e34-3d07f256e3e3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cbbd2593-61d2-4b5b-ae8a-744fe64456dd")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.1905)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fedf99cc-e3cc-4cfa-9cc5-906e8fc2af6d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.1905)
+				)
+			)
+		)
+	(attr through_hole)
+	(fp_rect
+		(start -4.91 -1.1)
+		(end 4.91 1.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "11490b53-de30-4078-bb80-4ed248862b6c")
+	)
+		(pad "1" thru_hole circle
+			(at -3.81 0)
+			(size 1.7 1.7)
+			(drill 0.9)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(pintype "passive")
+			(uuid "9430d711-7f0f-48a9-a0fb-a854d7ddb333")
+		)
+		(pad "2" thru_hole circle
+			(at 3.81 0)
+			(size 1.7 1.7)
+			(drill 0.9)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(pintype "passive")
+			(uuid "be262da8-0aca-4e2b-8e0b-0da21004b7fa")
+		)
+	(embedded_fonts no)
+)

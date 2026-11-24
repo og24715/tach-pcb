@@ -24,7 +24,7 @@ KiCad-exported Gerbers for ordering: <board>/<board>_kicad_gerber.zip
 Open in KiCad: open the .kicad_pro (or the .kicad_pcb) inside each
 folder. Footprint Reference/Value texts live on the Fab layer, so the
 silkscreen matches the original Gerber design (titles + labels only);
-see ../placement_v2.png and ../placement_dock.png for the assembly map.
+see ../archive/placement_v2.png and ../placement_dock.svg for the assembly map.
 
 ## Silkscreen & 3D models (2026-11-22)
 - Silk now carries: wiring legend along the bottom edge of bike_input_v2, pin-1 dots, and a ref+value label next to every part (both boards). DRC silk violations: 0.
@@ -32,3 +32,4 @@ see ../placement_v2.png and ../placement_dock.png for the assembly map.
 
 - bike_power_v1/ (added 2026-11-22): 64x32 bike 12V->5V supply, ROHM BP5293-50 module (he chose it over OKI-78SR-5 on price, Akizuki 240 yen). DRC 0 violations / 0 unconnected. Gerber: bike_power_v1/bike_power_v1_kicad_gerber.zip. See ../README_pwr.md.
 - tach_dock/ (added 2026-11-22): O36.5 docking disc, tach input + bike power on one board; BP5293-50 5V feeds VSYS (H2-18), no USB cable. Rev2: 220uF D8 input can collided with the module body in the 3D render -> U1/F1/D2 shifted +2.54 east, C2 = 100uF/35V D6.3. DRC 0 unconnected / 0 silk errors (5 cosmetic courtyard warnings). Gerber: tach_dock/tach_dock_kicad_gerber.zip. See ../README.md.
+- tach_dock/ (2026-11-24): layout redone from ../RUNBOOK.md; the board file is generated from ../gen_dock.py (parts, nets, routing, silk). DRC, Gerber export and renders have NOT been rerun: drc_report.txt, gerber/, the zip and render*.png are still the previous layout.
