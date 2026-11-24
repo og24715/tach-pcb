@@ -8,7 +8,7 @@
 		(property "Reference" "REF**"
 			(at 0 -3.4)
 			(layer "F.Fab")
-			(uuid "b17e4de0-7edc-44bb-8f0f-7372e8302e4b")
+			(uuid "32b3c69c-f64b-4ec4-a4d4-3a3987bc6956")
 			(effects
 				(font
 					(size 1 1)
@@ -19,7 +19,7 @@
 		(property "Value" "DO41_V"
 			(at 0 3.4)
 			(layer "F.Fab")
-			(uuid "9767f0b2-2d58-410b-adf9-96b0480bfe2d")
+			(uuid "54b2c4ab-515b-47f8-9fa9-e765bc364fd5")
 			(effects
 				(font
 					(size 1 1)
@@ -31,7 +31,7 @@
 			(at 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "4732596b-76cb-46cd-8fb6-0c9d1d84e947")
+			(uuid "f3618112-6256-4be2-94a9-e76379f077b6")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -43,7 +43,7 @@
 			(at 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "c4e62475-1ca6-4dac-b931-3dd9d4b37436")
+			(uuid "cb017770-949e-4de5-987d-972297faee66")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -61,25 +61,25 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "9ec1ebcd-0580-4579-9548-1e19fc170b40")
+		(uuid "df17b0cc-4bbf-4329-989b-5ba0e40be26f")
 	)
 		(pad "1" thru_hole circle
-			(at 0 -2.54)
-			(size 1.8 1.8)
-			(drill 1)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(pintype "passive")
-			(uuid "3fe1fe47-d71c-4526-b824-fcd824347d91")
-		)
-		(pad "2" thru_hole circle
 			(at 0 2.54)
 			(size 1.8 1.8)
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(pintype "passive")
-			(uuid "c758f3ed-2a8c-4dd2-8cdd-06c6c628d705")
+			(uuid "d487343e-1d39-44f4-b201-970b785d7ea6")
+		)
+		(pad "2" thru_hole circle
+			(at 0 -2.54)
+			(size 1.8 1.8)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(pintype "passive")
+			(uuid "b6c6d917-ec66-4342-9adf-c30c5706028b")
 		)
 	(embedded_fonts no)
 )

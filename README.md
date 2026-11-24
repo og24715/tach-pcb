@@ -54,6 +54,8 @@ Assembly notes:
 - Parts mount on the face AWAY from the Waveshare board; header pins
   protrude from the other face into the board's sockets.
 - Trim the leads flush on the Waveshare face: the gap to that board is 3.0mm.
+- J1 / J2 housings must sit inside their silk outlines (pin 1 = west pin,
+  wide wall toward the USB rim). Turned round, the corners overhang the board edge.
 
 ## Before ordering — verify against the real board
 
@@ -67,11 +69,12 @@ PHOTO ESTIMATE. Before ordering, check it against the real board
 - `python3 gen_dock.py` self-check passes: copper clearances >= 0.3mm,
   every net connected, real part outlines >= 0.3mm apart and inside the
   disc, heights within the 19.8mm the case assumes.
-- **Not run on this layout: KiCad DRC, KiCad Gerber export, 3D renders**
-  (no KiCad / build123d on the machine that did the redesign).
-  `kicad/tach_dock/tach_dock.kicad_pcb` is regenerated, but
-  `drc_report.txt`, `gerber/`, `tach_dock_kicad_gerber.zip`, `render*.png`
-  there and everything in `assembly/` still show the previous layout.
+- KiCad 10.0.8 (`kicad/kicad_out.sh`, run on omoikane): DRC **0 violations,
+  0 unconnected pads, 0 footprint errors** (`kicad/tach_dock/drc_report.txt`);
+  Gerbers `kicad/tach_dock/tach_dock_kicad_gerber.zip`; renders
+  `kicad/tach_dock/render*.png` with every 3D model sitting on its pads.
+- **Not redone: `assembly/`** (docked 3D model with the Waveshare board) still
+  shows the previous layout; build123d is not installed where this was run.
 - Gerbers of this layout: `tach_dock_gerber.zip`.
 - JLCPCB: 2-layer / 1.6mm / Ø36.5 round / 5 pcs / green. Check the
   uploader's viewer against `placement_dock.svg` before paying.

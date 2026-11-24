@@ -1,28 +1,8 @@
 ** Drc report for tach_dock.kicad_pcb **
-** Created on 2026-11-22T14:29:43 **
+** Created on 2026-11-24T13:13:09 **
 ** Report includes: Errors, Warnings **
 
-** Found 5 DRC violations **
-[courtyards_overlap]: Courtyards overlap
-    Rule: 基板の設定のコートヤードの制約; error
-    @(26.0000 mm, 24.9600 mm): フットプリント F1
-    @(21.5800 mm, 21.0000 mm): フットプリント U1
-[courtyards_overlap]: Courtyards overlap
-    Rule: 基板の設定のコートヤードの制約; error
-    @(23.5000 mm, 10.0400 mm): フットプリント D1
-    @(17.0800 mm, 7.5000 mm): フットプリント R1
-[courtyards_overlap]: Courtyards overlap
-    Rule: 基板の設定のコートヤードの制約; error
-    @(4.9620 mm, 19.6880 mm): フットプリント H2
-    @(6.8000 mm, 14.0400 mm): フットプリント D3
-[pth_inside_courtyard]: PTH inside courtyard
-    Local override; warning
-    @(22.1600 mm, 7.5000 mm): PTHパッド 2 [NODE_A] (R1)
-    @(23.5000 mm, 10.0400 mm): フットプリント D1
-[pth_inside_courtyard]: PTH inside courtyard
-    Local override; warning
-    @(23.5000 mm, 7.5000 mm): PTHパッド 1 [NODE_A] (D1)
-    @(17.0800 mm, 7.5000 mm): フットプリント R1
+** Found 0 DRC violations **
 
 ** Found 0 unconnected pads **
 

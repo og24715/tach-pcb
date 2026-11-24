@@ -3,7 +3,7 @@
 KiCad 10 projects: shared TachPCB.pretty library + per-board projects.
 Geometry and nets are identical to the Gerber versions.
 Run on omoikane inside ~/workspace/tach-pcb/kicad/."""
-import json, os, uuid
+import json, math, os, uuid
 from kicad_models import MODELS, hdr_pins
 
 ACTIVE_MODELS = {}
@@ -36,7 +36,7 @@ CLASSES = {
  'VERT_5.08': {'1': (0, -2.54, 1.7, 0.9, False), '2': (0, 2.54, 1.7, 0.9, False)},
  'SIP3_2.54': {'1': (-2.54, 0, 1.7, 0.9, False), '2': (0, 0, 1.7, 0.9, False), '3': (2.54, 0, 1.7, 0.9, False)},
  'AXIAL_7.62_H': {'1': (-3.81, 0, 1.7, 0.9, False), '2': (3.81, 0, 1.7, 0.9, False)},
- 'DO41_V': {'1': (0, -2.54, 1.8, 1.0, False), '2': (0, 2.54, 1.8, 1.0, False)},
+ 'DO41_V': {'1': (0, 2.54, 1.8, 1.0, False), '2': (0, -2.54, 1.8, 1.0, False)},  # 1 = south pad = cathode
  'PTC_5.1_H': {'1': (-2.55, 0, 1.9, 1.0, False), '2': (2.55, 0, 1.9, 1.0, False)},
  'RADIAL_2.54': {'1': (0, -1.27, 1.7, 0.8, False), '2': (0, 1.27, 1.7, 0.8, False)},
  'RADIAL_3.5': {'1': (0, -1.75, 1.7, 0.8, False), '2': (0, 1.75, 1.7, 0.8, False)},
@@ -124,8 +124,12 @@ def board_footprint(ref_name, value, cls, pads_g):
         s += pad_str(num, dx, dy, size, drill, npth, net)
     mf = ACTIVE_MODELS.get(ref_name)
     if mf:
-        mpath, msc, mrz = mf
-        s += (f'\t\t(model "{mpath}"\n\t\t\t(offset\n\t\t\t\t(xyz 0 0 0)\n\t\t\t)\n'
+        mpath, msc, mrz = mf[:3]
+        mox = moy = 0
+        if len(mf) > 3:  # 'pin1': library model (pin 1 at its origin, pin 2 toward +x) laid onto pads 1 -> 2
+            (x1, y1), (x2, y2) = cpads['1'][:2], cpads['2'][:2]
+            mox, moy, mrz = x1, -y1, round(math.degrees(math.atan2(y2 - y1, x2 - x1)))
+        s += (f'\t\t(model "{mpath}"\n\t\t\t(offset\n\t\t\t\t(xyz {n2(mox)} {n2(moy)} 0)\n\t\t\t)\n'
               f'\t\t\t(scale\n\t\t\t\t(xyz {msc} {msc} {msc})\n\t\t\t)\n'
               f'\t\t\t(rotate\n\t\t\t\t(xyz 0 0 {mrz})\n\t\t\t)\n\t\t)\n')
     s += '\t\t(embedded_fonts no)\n\t)\n'
@@ -337,9 +341,11 @@ write_project('bike_power_v1', 'BIKE POWER V1', body, '../archive/kicad')
 BH = 36.5
 DIO41_AU = (f'{_3D}/Diode_THT.3dshapes/D_DO-41_SOD81_P5.08mm_Vertical_AnodeUp.step', 1.0, 0)
 RES_H762 = (f'{_3D}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.step', 1.0, 0)
-ACTIVE_MODELS = {'J1': (XH2[0], 1.0, 90), 'J2': (XH2[0], 1.0, 90), 'R1': (RES_H[0], 1.0, 90), 'D1': DIO_V, 'C1': DISC,
-                 'R3': RES_H762, 'F1': (DISC[0], 1.0, 90), 'D2': DIO41_AU, 'D3': DIO41_AU,
-                 'U1': ('models/bp5293n.wrl', 0.3937, 0), 'C2': CAP63, 'C3': CAP63,
+_pin1 = lambda m: (m[0], 1.0, 0, 'pin1')
+ACTIVE_MODELS = {'J1': _pin1(XH2), 'J2': _pin1(XH2), 'R1': _pin1(RES_H), 'R3': _pin1(RES_H762),
+                 'D1': _pin1(DIO_V), 'D2': _pin1(DIO41_AU), 'D3': _pin1(DIO41_AU), 'C2': _pin1(CAP63), 'C3': _pin1(CAP63),
+                 'C1': ('models/c1.wrl', 0.3937, 0), 'F1': ('models/f1.wrl', 0.3937, 0),
+                 'U1': ('models/bp5293n.wrl', 0.3937, 0),
                  'H1': ('models/hdr_h1.wrl', 0.3937, 0), 'H2': ('models/hdr_h2b.wrl', 0.3937, 0)}
 m4 = load_model('gen_dock.py')
 def _sline(x0, y0, x1, y1, w=0.25):
@@ -352,7 +358,8 @@ for t in m4['T']: body += segment(t)
 for v in m4['V']: body += via(v)
 body += gr_circle(18.25, 18.25, 36.5, 'Edge.Cuts', 0.1)
 for (gx, gy, txt, sc) in m4['SILK_TEXT']: body += silk_text(gx, gy, txt, sc)
-for (gx, gy, w, h) in m4['SILK_BAR']: body += _sline(gx - w / 2, gy, gx + w / 2, gy, h)
+for (gx, gy, w, h) in m4['SILK_BAR']:
+    body += _sline(gx - w / 2, gy, gx + w / 2, gy, h) if w >= h else _sline(gx, gy - h / 2, gx, gy + h / 2, w)
 for (gx, gy, d) in m4['SILK_DOT']: body += gr_circle(gx, gy, d, 'F.SilkS', 0.1, 'solid')
 write_project('tach_dock', 'TACH DOCK', body)
 open(os.path.join(HERE, 'tach_dock', 'models', 'hdr_h2b.wrl'), 'w').write(hdr_pins(CLASSES, 'HDR_H2B'))
@@ -362,4 +369,9 @@ _bp = [_box(17.0, 7.2, 16.8, BLACK, -0.74, 1.85, 3.0 + 8.4),
 for _px in (-2.54, 0, 2.54):
     _bp.append(_box(0.64, 0.35, 3.2, LEAD, _px, 0, 1.6))
 open(os.path.join(HERE, 'tach_dock', 'models', 'bp5293n.wrl'), 'w').write(_wrl(_bp))
+# F1 / C1 as boxes from the gen_dock.py outlines (footprint origin = pad midpoint)
+for _ref, _fn in (('F1', 'f1.wrl'), ('C1', 'c1.wrl')):
+    (_r, _x0, _y0, _x1, _y1, _rr, _h) = [b for b in m4['BODY'] if b[0] == _ref][0]
+    open(os.path.join(HERE, 'tach_dock', 'models', _fn), 'w').write(
+        _wrl([_box(_x1 - _x0, _y1 - _y0, _h - 2.0, GRAY, 0, 0, 2.0 + (_h - 2.0) / 2)]))
 print('done')

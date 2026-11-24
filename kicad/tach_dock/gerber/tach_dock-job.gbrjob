@@ -5,12 +5,12 @@
       "Application": "Pcbnew",
       "Version": "10.0.8"
     },
-    "CreationDate": "2026-11-22T14:29:50+09:00"
+    "CreationDate": "2026-11-24T13:13:09+09:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "tach_dock",
-      "GUID": "74616368-5f64-46f6-936b-5f76322e6b69",
+      "GUID": "74616368-5f64-46f6-936b-2e6b69636164",
       "Revision": "rev?"
     },
     "Size": {
@@ -27,7 +27,7 @@
       "PadToPad": 0.25,
       "PadToTrack": 0.25,
       "TrackToTrack": 0.25,
-      "MinLineWidth": 0.5
+      "MinLineWidth": 0.6
     }
   ],
   "FilesAttributes": [
