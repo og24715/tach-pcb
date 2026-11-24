@@ -145,8 +145,8 @@ def via(v):
     return (f'\t(via\n\t\t(at {n2(x)} {n2(BH - y)})\n\t\t(size 1.5)\n\t\t(drill 0.8)\n'
             f'\t\t(layers "F.Cu" "B.Cu")\n\t\t(net "{net}")\n\t\t(uuid "{uid()}")\n\t)\n')
 
-def gr_text(x, y_top, s, size, layer='F.SilkS'):
-    return (f'\t(gr_text "{s}"\n\t\t(at {n2(x)} {n2(y_top)})\n\t\t(layer "{layer}")\n\t\t(uuid "{uid()}")\n'
+def gr_text(x, y_top, s, size, layer='F.SilkS', angle=0):
+    return (f'\t(gr_text "{s}"\n\t\t(at {n2(x)} {n2(y_top)}{" " + str(angle) if angle else ""})\n\t\t(layer "{layer}")\n\t\t(uuid "{uid()}")\n'
             f'\t\t(effects\n\t\t\t(font\n\t\t\t\t(size {n2(size)} {n2(size)})\n\t\t\t\t(thickness {n2(size * 0.16)})\n\t\t\t)\n\t\t\t(justify left top)\n\t\t)\n\t)\n')
 
 def part_labels(vals, positions, scale=0.14):
@@ -357,7 +357,10 @@ for _ref, (_value, _cls, _pads) in m4['PARTS'].items(): body += P(_ref, _value, 
 for t in m4['T']: body += segment(t)
 for v in m4['V']: body += via(v)
 body += gr_circle(18.25, 18.25, 36.5, 'Edge.Cuts', 0.1)
-for (gx, gy, txt, sc) in m4['SILK_TEXT']: body += silk_text(gx, gy, txt, sc)
+# text height 6 x scale (0.9mm at scale 0.15): KiCad's glyphs then stay inside the model's 6 x 7 cells
+for (gx, gy, txt, sc) in m4['SILK_TEXT']: body += gr_text(gx, BH - (gy + 7 * sc), txt, 6.0 * sc)
+for (gx, gy, txt, sc) in m4['SILK_VTEXT']: body += gr_text(gx, BH - gy, txt, 6.0 * sc, angle=90)
+for (gx, gy, d) in m4['SILK_RING']: body += gr_circle(gx, gy, d, 'F.SilkS', 0.15)
 for (gx, gy, w, h) in m4['SILK_BAR']:
     body += _sline(gx - w / 2, gy, gx + w / 2, gy, h) if w >= h else _sline(gx, gy - h / 2, gx, gy + h / 2, w)
 for (gx, gy, d) in m4['SILK_DOT']: body += gr_circle(gx, gy, d, 'F.SilkS', 0.1, 'solid')

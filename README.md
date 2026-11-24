@@ -54,6 +54,8 @@ Assembly notes:
 - Parts mount on the face AWAY from the Waveshare board; header pins
   protrude from the other face into the board's sockets.
 - Trim the leads flush on the Waveshare face: the gap to that board is 3.0mm.
+- The silkscreen carries each part's real outline with its ref and value
+  (bar = diode cathode side, + = capacitor positive pad, dot = connector pin 1).
 - J1 / J2 housings must sit inside their silk outlines (pin 1 = west pin,
   wide wall toward the USB rim). Turned round, the corners overhang the board edge.
 

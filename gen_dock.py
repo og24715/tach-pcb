@@ -117,17 +117,33 @@ tr(28.82, 23.2, 29.6, 22.42, 0.6, 'GP15')                 # R3 -> H1-15
 tr(29.6, 22.42, 29.6, GPY, 0.6, 'GP15')
 tr(29.6, GPY, GPX, GPY, 0.6, 'GP15')
 
-# ---- silk: orientation marks only (placement_dock.svg is the assembly map) ----
-SILK_TEXT = [(13.95, 34.4, 'TACH DOCK', 0.16), (7.4, 6.3, '12V', 0.15), (26.3, 6.3, 'TACH', 0.15),
-             (10.9, 17.2, '+', 0.15), (17.6, 17.2, '+', 0.15)]          # + = north pad of C3 / C2
+# ---- silk: real part outlines, "ref value" labels, orientation marks ----
+# Text is (x, y of the lower-left corner, string, scale); a glyph cell is 6 x 7 scale units.
+SILK_TEXT = [(13.95, 34.4, 'TACH DOCK', 0.16),
+             (5.3, 6.3, 'J2 12V', 0.15), (26.3, 7.6, 'J1', 0.15), (26.3, 6.3, 'TACH', 0.15),
+             (11.6, 31.0, 'U1 BP5293-50', 0.2), (14.7, 27.7, '1', 0.15),      # '1' = U1 pin 1 (VIN)
+             (6.95, 9.2, 'F1', 0.15), (11.45, 9.2, 'PTC', 0.15),
+             (7.1, 14.3, 'C3', 0.15), (2.9, 14.9, '100u', 0.15), (2.9, 13.5, '16V', 0.15),
+             (18.05, 14.3, 'C2', 0.15), (15.5, 24.4, 'C2', 0.15), (15.5, 23.0, '100u', 0.15), (15.5, 21.6, '35V', 0.15),
+             (11.2, 15.55, '+', 0.15), (14.4, 15.55, '+', 0.15),              # + = north pad of C3 / C2
+             (7.78, 22.35, 'D3', 0.15), (7.33, 21.1, 'TVS', 0.15), (11.78, 22.35, 'D2', 0.15), (10.88, 21.1, '4007', 0.15),
+             (23.78, 12.0, 'D1', 0.15), (23.33, 10.6, '3V3', 0.15), (26.68, 12.0, 'C1', 0.15), (26.68, 10.6, '1n', 0.15),
+             (22.55, 22.7, 'R3 10k', 0.14)]
+SILK_VTEXT = [(21.41, 11.6, 'R1 100k', 0.14)]                           # reads upward; (x, y) = lower-left of its box
 SILK_BAR = [(8.6, 18.25, 2.0, 0.3), (12.6, 18.25, 2.0, 0.3),            # cathode side of D3 / D2 (south)
             (24.6, 20.85, 2.0, 0.3)]                                    # cathode side of D1 (north)
 SILK_DOT = [(13.15, 3.4, 1.0), (20.85, 3.4, 1.0)]                       # J2 / J1 pin 1
-for (ref, x0, y0, x1, y1, r, h) in BODY:   # J2 / J1 housing outline: the housing only fits one way round
-    if ref in ('J1', 'J2'):
-        x0, y0, x1, y1 = x0 + 0.15, y0 + 0.15, x1 - 0.15, y1 - 0.15
-        SILK_BAR += [((x0 + x1) / 2, y0, x1 - x0, 0.15), ((x0 + x1) / 2, y1, x1 - x0, 0.15),
-                     (x0, (y0 + y1) / 2, 0.15, y1 - y0), (x1, (y0 + y1) / 2, 0.15, y1 - y0)]
+SILK_RING = []                                                          # (x, y, diameter), 0.15 line
+# outlines from BODY, pulled in where the real edge would run over a pad's mask opening.
+# J2 / J1: the housing only fits one way round. D1 and the diode lead ends sit on pads: no outline.
+INSET = {'J1': (0.15, 0.15), 'J2': (0.15, 0.15), 'R3': (0.55, 0), 'C1': (0, 1.2)}
+for (ref, x0, y0, x1, y1, r, h) in BODY:
+    if ref == 'D1' or 0 < r < 1: continue
+    if x0 == x1 and y0 == y1: SILK_RING.append((x0, y0, 2 * r)); continue
+    ix, iy = INSET.get(ref, (0, 0))
+    x0, y0, x1, y1 = x0 + ix, y0 + iy, x1 - ix, y1 - iy
+    SILK_BAR += [((x0 + x1) / 2, y0, x1 - x0, 0.15), ((x0 + x1) / 2, y1, x1 - x0, 0.15),
+                 (x0, (y0 + y1) / 2, 0.15, y1 - y0), (x1, (y0 + y1) / 2, 0.15, y1 - y0)]
 
 # ---------------- self-check ----------------
 def pt_seg(px, py, x1, y1, x2, y2):
@@ -193,6 +209,7 @@ for i in range(len(BODY)):
     if a[6] > MAX_HEIGHT: errs.append(f"height {a[0]} {a[6]} > {MAX_HEIGHT}")
 # silk must stay off the pad mask openings and inside the disc
 silk_boxes = [(x, y, x + 6 * sc * len(s) - sc, y + 7 * sc) for (x, y, s, sc) in SILK_TEXT]
+silk_boxes += [(x, y, x + 7 * sc, y + 6 * sc * len(s) - sc) for (x, y, s, sc) in SILK_VTEXT]
 silk_boxes += [(x - w / 2, y - h / 2, x + w / 2, y + h / 2) for (x, y, w, h) in SILK_BAR]
 silk_boxes += [(x - d / 2, y - d / 2, x + d / 2, y + d / 2) for (x, y, d) in SILK_DOT]
 for sb in silk_boxes:
@@ -200,6 +217,10 @@ for sb in silk_boxes:
         if bdist(('silk', *sb, 0, 0), ('pad', x, y, x, y, r + 0.2, 0)) < 0.05: errs.append(f"silk {sb} on pad ({x},{y})")
     if max(math.hypot(x - CX, y - CY) for x in (sb[0], sb[2]) for y in (sb[1], sb[3])) > R - 0.3:
         errs.append(f"silk-edge {sb}")
+for (rx, ry, d) in SILK_RING:
+    for (x, y, n, r, t) in P:
+        if abs(math.hypot(x - rx, y - ry) - d / 2) < r + 0.2 + 0.075 + 0.05: errs.append(f"silk ring ({rx},{ry}) on pad ({x},{y})")
+    if math.hypot(rx - CX, ry - CY) + d / 2 > R - 0.3: errs.append(f"silk-edge ring ({rx},{ry})")
 print("SELF-CHECK:", "OK - copper/body clearances >= 0.3mm, all nets connected" if not errs else "FAIL")
 for e in errs: print("  !!", e)
 if errs: raise SystemExit(1)
@@ -267,6 +288,14 @@ def text(x, y, s, scale=0.16):
 def layer_silk():
     s = HDR
     for (x, y, t, sc) in SILK_TEXT: s += text(x, y, t, sc)
+    for (x, y, t, sc) in SILK_VTEXT:   # same glyphs turned 90 deg: tops to the west, reading upward
+        for i, ch in enumerate(t.upper()):
+            g = CHARS.get(ch, CHARS[' '])
+            s += ''.join(poly(rect(x + r * sc, y + (6 * i + c) * sc, sc * 0.92, sc * 0.92))
+                         for r in range(7) for c in range(5) if g[r][c] == '#')
+    for (x, y, d) in SILK_RING:
+        pts = [(x + d / 2 * math.cos(math.radians(a)), y + d / 2 * math.sin(math.radians(a))) for a in range(0, 361, 15)]
+        s += ''.join(trace_poly((*p, *q, 0.15)) for p, q in zip(pts, pts[1:]))
     for (x, y, w, h) in SILK_BAR: s += poly(rect(x, y, w, h))
     for (x, y, d) in SILK_DOT: s += circle(x, y, d)
     return s + "M02*\n"
