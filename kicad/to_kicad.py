@@ -30,12 +30,15 @@ CLASSES = {
  'CONN_2P_V': {'1': (0, -1.25, 1.7, 0.9, False), '2': (0, 1.25, 1.7, 0.9, False)},
  'PADS_2P_V30': {'1': (0, -1.5, 1.7, 0.9, False), '2': (0, 1.5, 1.7, 0.9, False)},
  'CONN_2P_H': {'1': (-1.25, 0, 1.7, 0.9, False), '2': (1.25, 0, 1.7, 0.9, False)},
+ 'CONN_3P_H': {'1': (-2.5, 0, 1.7, 0.9, False), '2': (0, 0, 1.7, 0.9, False), '3': (2.5, 0, 1.7, 0.9, False)},
  'XH_6P_V': {str(i + 1): (0, -6.25 + 2.5 * i, 1.7, 0.9, False) for i in range(6)},
  'AXIAL_10.16_H': {'1': (-5.08, 0, 1.7, 0.9, False), '2': (5.08, 0, 1.7, 0.9, False)},
  'AXIAL_10.16_V': {'1': (0, -5.08, 1.7, 0.9, False), '2': (0, 5.08, 1.7, 0.9, False)},
  'VERT_5.08': {'1': (0, -2.54, 1.7, 0.9, False), '2': (0, 2.54, 1.7, 0.9, False)},
  'SIP3_2.54': {'1': (-2.54, 0, 1.7, 0.9, False), '2': (0, 0, 1.7, 0.9, False), '3': (2.54, 0, 1.7, 0.9, False)},
  'AXIAL_7.62_H': {'1': (-3.81, 0, 1.7, 0.9, False), '2': (3.81, 0, 1.7, 0.9, False)},
+ 'AXIAL_7.62_V': {'1': (0, -3.81, 1.7, 0.9, False), '2': (0, 3.81, 1.7, 0.9, False)},  # 1 = north pad
+ 'DO41_10.16_V': {'1': (0, -5.08, 1.8, 1.0, False), '2': (0, 5.08, 1.8, 1.0, False)},  # lying; 1 = north pad = cathode
  'DO41_V': {'1': (0, 2.54, 1.8, 1.0, False), '2': (0, -2.54, 1.8, 1.0, False)},  # 1 = south pad = cathode
  'PTC_5.1_H': {'1': (-2.55, 0, 1.9, 1.0, False), '2': (2.55, 0, 1.9, 1.0, False)},
  'RADIAL_2.54': {'1': (0, -1.27, 1.7, 0.8, False), '2': (0, 1.27, 1.7, 0.8, False)},
@@ -339,13 +342,15 @@ write_project('bike_power_v1', 'BIKE POWER V1', body, '../archive/kicad')
 # ================= TACH DOCK =================
 # Parts, nets, routing and silk all come from ../gen_dock.py.
 BH = 36.5
-DIO41_AU = (f'{_3D}/Diode_THT.3dshapes/D_DO-41_SOD81_P5.08mm_Vertical_AnodeUp.step', 1.0, 0)
+XH3 = (f'{_3D}/Connector_JST.3dshapes/JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical.step', 1.0, 0)
+DIO41_H = (f'{_3D}/Diode_THT.3dshapes/D_DO-41_SOD81_P10.16mm_Horizontal.step', 1.0, 0)
+DIO35_H = (f'{_3D}/Diode_THT.3dshapes/D_DO-35_SOD27_P7.62mm_Horizontal.step', 1.0, 0)
 RES_H762 = (f'{_3D}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.step', 1.0, 0)
 _pin1 = lambda m: (m[0], 1.0, 0, 'pin1')
-ACTIVE_MODELS = {'J1': _pin1(XH2), 'J2': _pin1(XH2), 'R1': _pin1(RES_H), 'R3': _pin1(RES_H762),
-                 'D1': _pin1(DIO_V), 'D2': _pin1(DIO41_AU), 'D3': _pin1(DIO41_AU), 'C2': _pin1(CAP63), 'C3': _pin1(CAP63),
+ACTIVE_MODELS = {'J1': _pin1(XH3), 'R1': _pin1(RES_H762), 'R3': _pin1(RES_H762),
+                 'D1': _pin1(DIO35_H), 'D2': _pin1(DIO41_H), 'D3': _pin1(DIO41_H), 'C2': _pin1(CAP63),
                  'C1': ('models/c1.wrl', 0.3937, 0), 'F1': ('models/f1.wrl', 0.3937, 0),
-                 'U1': ('models/bp5293n.wrl', 0.3937, 0),
+                 'U1': ('models/r78e.wrl', 0.3937, 0),
                  'H1': ('models/hdr_h1.wrl', 0.3937, 0), 'H2': ('models/hdr_h2b.wrl', 0.3937, 0)}
 m4 = load_model('gen_dock.py')
 def _sline(x0, y0, x1, y1, w=0.25):
@@ -372,15 +377,25 @@ body += ('\t(zone\n\t\t(net "GND")\n\t\t(layers "F.Cu" "B.Cu")\n' f'\t\t(uuid "{
          '\t\t(polygon\n\t\t\t(pts\n\t\t\t\t(xy -1 -1) (xy 37.5 -1) (xy 37.5 37.5) (xy -1 37.5)\n\t\t\t)\n\t\t)\n\t)\n')
 write_project('tach_dock', 'TACH DOCK', body)
 open(os.path.join(HERE, 'tach_dock', 'models', 'hdr_h2b.wrl'), 'w').write(hdr_pins(CLASSES, 'HDR_H2B'))
-from kicad_models import _box, _wrl, BLACK, GRAY, LEAD
-_bp = [_box(17.0, 7.2, 16.8, BLACK, -0.74, 1.85, 3.0 + 8.4),
-       _box(17.1, 7.3, 1.2, GRAY, -0.74, 1.85, 3.6)]
+from kicad_models import _box, _wrl, BLACK, GRAY, LEAD, TAN
+# Custom models in the footprint frame (+x east, +y north, origin = footprint origin).
+# U1 R-78E5.0-0.5, origin = pin 2: 11.6 x 8.5 x 10.4 on a 0.5 standoff, drawn with the pin row
+# 2.0 from the south face (the face is not confirmed; gen_dock.py keeps both sides clear).
+_u1 = [_box(11.6, 8.5, 10.4, BLACK, 0.06, 2.25, 0.5 + 5.2)]
 for _px in (-2.54, 0, 2.54):
-    _bp.append(_box(0.64, 0.35, 3.2, LEAD, _px, 0, 1.6))
-open(os.path.join(HERE, 'tach_dock', 'models', 'bp5293n.wrl'), 'w').write(_wrl(_bp))
-# F1 / C1 as boxes from the gen_dock.py outlines (footprint origin = pad midpoint)
-for _ref, _fn in (('F1', 'f1.wrl'), ('C1', 'c1.wrl')):
-    (_r, _x0, _y0, _x1, _y1, _rr, _h) = [b for b in m4['BODY'] if b[0] == _ref][0]
-    open(os.path.join(HERE, 'tach_dock', 'models', _fn), 'w').write(
-        _wrl([_box(_x1 - _x0, _y1 - _y0, _h - 2.0, GRAY, 0, 0, 2.0 + (_h - 2.0) / 2)]))
+    _u1.append(_box(0.5, 0.25, 0.5, LEAD, _px, 0, 0.25))
+open(os.path.join(HERE, 'tach_dock', 'models', 'r78e.wrl'), 'w').write(_wrl(_u1))
+# F1 lying flat, origin = pad midpoint: body from gen_dock.py's outline, leads run 1.5 to the pads
+(_r, _x0, _y0, _x1, _y1, _rr, _h) = [b for b in m4['BODY'] if b[0] == 'F1'][0]
+_fo = [p for p in m4['PARTS']['F1'][2]]
+_fx, _fy = (_fo[0][1] + _fo[1][1]) / 2, _fo[0][2]
+_f1 = [_box(_x1 - _x0, _y1 - _y0, _h, TAN, (_x0 + _x1) / 2 - _fx, (_y0 + _y1) / 2 - _fy, _h / 2)]
+for _px in (-2.55, 2.55):
+    _f1.append(_box(0.5, _fy - _y1, 0.5, LEAD, _px, (_y1 - _fy) / 2, _h / 2))
+    _f1.append(_box(0.5, 0.5, _h / 2, LEAD, _px, 0, _h / 4))
+open(os.path.join(HERE, 'tach_dock', 'models', 'f1.wrl'), 'w').write(_wrl(_f1))
+# C1 as a box from the gen_dock.py outline (footprint origin = pad midpoint)
+(_r, _x0, _y0, _x1, _y1, _rr, _h) = [b for b in m4['BODY'] if b[0] == 'C1'][0]
+open(os.path.join(HERE, 'tach_dock', 'models', 'c1.wrl'), 'w').write(
+    _wrl([_box(_x1 - _x0, _y1 - _y0, _h - 2.0, GRAY, 0, 0, 2.0 + (_h - 2.0) / 2)]))
 print('done')

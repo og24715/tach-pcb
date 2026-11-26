@@ -2,7 +2,7 @@
 """Docked assembly model: TACH DOCK + Waveshare RP2040-LCD-1.28.
 
 Geometry sources:
-- Dock disc, header holes, part pads: gen_dock.py (gerber frame,
+- Dock disc, header holes, part outlines: gen_dock.py (gerber frame,
   origin at disc corner, centre 18.25/18.25). Model frame: X = gx-18.25
   (east+), Y = gy-18.25 (north+), USB side = south (-Y).
 - Dock parts mount on the face AWAY from the Waveshare board (-Z here);
@@ -42,49 +42,21 @@ for p in (1, 10, 18, 19):
     add(f"pin_h2_{p}", (0.85, 0.65, 0.2), Pos(x, y, 3.0) * Box(0.64, 0.64, 4.2))
 
 # ---------------- dock parts (hang below, -Z) ----------------
-# U1 BP5293-50: pins at gerber y=28.3 (x 16.8..21.88), body 17.0 x 7.2
-# centred at gerber (18.6, 30.15), floats 3mm off the face, 16.8 tall.
-ux, uy = G(18.6, 30.15)
-add("u1_bp5293", (0.06, 0.06, 0.07),
-    Pos(ux, uy, -3 - 8.4) * Box(17.0, 7.2, 16.8))
-# C2 / C3 electrolytic D6.3 x 11.5 at gerber (16.8, 14.8) / (10, 14.8)
-cx, cy = G(16.8, 14.8)
-add("c2", (0.10, 0.10, 0.32), Pos(cx, cy, -5.75) * Cylinder(3.15, 11.5))
-cx, cy = G(10, 14.8)
-add("c3", (0.10, 0.10, 0.32), Pos(cx, cy, -5.75) * Cylinder(3.15, 11.5))
-# F1 PTC disc (pads along X at gerber y=9.7): vertical disc D12.26 x 3.1,
-# axis = Y, centre gerber (12.73, 9.7), disc bottom 6.0 below the face
-fx, fy = G(12.73, 9.7)
-add("f1_ptc", (0.85, 0.60, 0.10),
-    Pos(fx, fy, -12.13) * Rot(90, 0, 0) * Cylinder(6.13, 3.1))
-# D2 1N4007 vertical, body on the south pad (gerber (12.6, 19.6))
-dx, dy = G(12.6, 19.6)
-add("d2", (0.05, 0.05, 0.05), Pos(dx, dy, -4.5) * Cylinder(1.35, 9))
-# D3 TVS vertical, body on the south pad (gerber (8.6, 19.6))
-dx, dy = G(8.6, 19.6)
-add("d3", (0.05, 0.05, 0.05), Pos(dx, dy, -4.5) * Cylinder(1.35, 9))
-# D1 zener vertical, body on the south pad (gerber (24.6, 14.48))
-dx, dy = G(24.6, 14.48)
-add("d1", (0.30, 0.08, 0.08), Pos(dx, dy, -3.0) * Cylinder(1.0, 6))
-# C1 ceramic disc D5 x 2.5, centre gerber (27.5, 17.0), 6.0 tall
-cx, cy = G(27.5, 17.0)
-add("c1", (0.75, 0.55, 0.25), Pos(cx, cy, -3.5) * Box(2.5, 5.0, 5.0))
-# R1 axial lying along Y (pads gerber x=21.9, y 9.4..19.56; body centre
-# (21.9, 14.48), D2.5 x 6.3)
-rx, ry = G(21.9, 14.48)
-add("r1", (0.80, 0.70, 0.50),
-    Pos(rx, ry, -1.25) * Rot(90, 0, 0) * Cylinder(1.25, 6.3))
-# R3 axial lying along X (pads gerber y=23.2, x 21.2..28.82; body centre
-# (25.01, 23.2), D2.5 x 6.3)
-rx, ry = G(25.01, 23.2)
-add("r3", (0.80, 0.70, 0.50),
-    Pos(rx, ry, -1.25) * Rot(0, 90, 0) * Cylinder(1.25, 6.3))
-# J1 / J2 JST-XH at the south rim: body centres gerber (22.1, 4.83) /
-# (14.4, 4.83), housings 7.4 x 5.75 x 7.0
-jx, jy = G(22.1, 4.83)
-add("j1", (0.92, 0.92, 0.90), Pos(jx, jy, -3.5) * Box(7.4, 5.75, 7.0))
-jx, jy = G(14.4, 4.83)
-add("j2", (0.92, 0.92, 0.90), Pos(jx, jy, -3.5) * Box(7.4, 5.75, 7.0))
+# Real outlines and heights straight from gen_dock.py's BODY (the part before its self-check),
+# so this model cannot drift from the layout. U1's box is the both-sides keep-out, not the module.
+_src = open(os.path.join(OUT, '..', 'gen_dock.py')).read().split('# ---------------- self-check')[0]
+_ns = {'__file__': os.path.join(OUT, '..', 'gen_dock.py')}
+exec(_src, _ns)
+COLOR = {'J1': (0.92, 0.92, 0.90), 'F1': (0.85, 0.60, 0.10), 'U1': (0.06, 0.06, 0.07), 'C2': (0.10, 0.10, 0.32),
+         'C1': (0.75, 0.55, 0.25), 'D1': (0.30, 0.08, 0.08), 'D2': (0.05, 0.05, 0.05), 'D3': (0.05, 0.05, 0.05)}
+for (ref, x0, y0, x1, y1, r, h) in _ns['BODY']:
+    z0 = _ns['BODY_Z0'].get(ref, 0)
+    cx, cy = G((x0 + x1) / 2, (y0 + y1) / 2)
+    if x0 == x1 and y0 == y1:
+        shape = Pos(cx, cy, -(z0 + h) / 2) * Cylinder(r, h - z0)
+    else:
+        shape = Pos(cx, cy, -(z0 + h) / 2) * Box(x1 - x0 + 2 * r, y1 - y0 + 2 * r, h - z0)
+    add(ref.lower(), COLOR.get(ref, (0.80, 0.70, 0.50)), shape)
 
 # ---------------- Waveshare board ----------------
 WZ0 = 4.6            # back face height (socket gap 3.0 above dock top 1.6)
