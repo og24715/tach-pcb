@@ -1,5 +1,13 @@
 # TACH DOCK — docking carrier with bike power (RP2040-LCD-1.28)
-Design spec: RUNBOOK.md. Redesigned from that spec on 2026-11-26.
+Design spec: RUNBOOK.md.
+
+Versions (2026-12-26):
+- **R-78E version** (`kicad/tach_dock/`): through-hole, RECOM R-78E5.0-0.5.
+  Header field centred on the board centre, all 40 holes drilled.
+- **SMD version** (`kicad/tach_dock_smd/`): surface-mount buck regulator
+  (LMR36510) designed with HeyPCB. Same centred 40-hole interface.
+- The fabricated boards on hand are the older BP5293-50 version with the
+  header field offset 1.65mm toward USB and only 8 holes; superseded.
 
 Ø36.5mm disc that docks onto the back of the Waveshare board. Two
 circuits on one disc, one 3-pin connector (J1: +12V / GND / tach):
@@ -24,15 +32,16 @@ F1 lying in the west column; D2 and D3 lying side by side in the middle;
 C2 standing east of them; U1 standing across the north. Tach parts
 (R1, C1, D1, R3) are in the south-east, away from U1.
 
-## Header holes — only 8 drilled
+## Header holes — all 40 drilled
 
-Solder pin-header pins in these positions ONLY (all other positions have
-no hole; a full 40-hole field at 1.27mm pitch is not manufacturable):
+All 40 positions are drilled so a full 2x10 pin header passes through
+uncut. Only these 8 positions have copper pads; the other 32 are
+copper-free clearance holes:
 
 - H1 (right): pin 3 (dummy), 12 (dummy), **15 = GP15**, **20 = GND**
 - H2 (left): pin 1 (dummy), 10 (dummy), **18 = VSYS (+5V in)**, **19 = GND**
 
-(H2-20 is not used: its pad would touch H2-18's. GND uses H2-19 instead.)
+(H2-20 is a clearance hole only. GND uses H2-19.)
 
 ## Parts
 

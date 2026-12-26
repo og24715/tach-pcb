@@ -1,0 +1,149 @@
+(footprint "DIOM534362X265N"
+	(version 20260206)
+	(generator "heypcb_landpattern")
+	(layer "F.Cu")
+	(descr "DIOM, 2 pin, JEDEC DO-214AA, IPC-7351B nominal density, HeyPCB ipc7351b-hp-r1")
+	(tags "diom")
+	(property "Reference" "REF**"
+		(at 0 -2.76 0)
+		(layer "F.SilkS")
+		(uuid "e38219e5-b4d0-54e3-aa87-4d427f6bf390")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "DIOM534362X265N"
+		(at 0 2.76 0)
+		(layer "F.Fab")
+		(uuid "3f2c36d2-d25a-5335-9008-965f0e7cfcd8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "HeyPCB_Density" "B"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1771c0ec-c2c5-5b50-93e6-2ed9b98ffa57")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "HeyPCB_Package" "DIOM534362X265"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2a6432cb-5aab-5bf2-81cf-09ef99e077ca")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "HeyPCB_Ruleset" "ipc7351b-hp-r1"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "29999885-4cfa-5f81-920e-a42e0b665928")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_poly
+		(pts
+			(xy 2.6675 -1.81)
+			(xy -1.7625 -1.81)
+			(xy -2.6675 -0.905)
+			(xy -2.6675 1.81)
+			(xy 2.6675 1.81)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "35a767bf-73a8-5525-a6d6-716dfdbba80d")
+	)
+	(fp_line
+		(start 2.6675 -1.92)
+		(end -3.41 -1.92)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e25d3205-99e3-50ea-88bc-88f24f0d534d")
+	)
+	(fp_line
+		(start -3.41 -1.92)
+		(end -3.41 1.92)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "92d76dfd-d111-5150-8920-205175368637")
+	)
+	(fp_line
+		(start -3.41 1.92)
+		(end 2.6675 1.92)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "79be5f9a-53d7-5b3c-a0bd-8f4153fe7fd0")
+	)
+	(fp_rect
+		(start -3.4 -2.06)
+		(end 3.4 2.06)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "b10f52f1-a19d-57e8-9d9d-e9f4f4b6881d")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "af6dac94-a627-58a2-822a-9c51dc5100f9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -2.19 0)
+		(size 1.92 2.29)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.130208)
+		(uuid "86913155-1fbb-5655-938b-84af3cc4ced8")
+	)
+	(pad "2" smd roundrect
+		(at 2.19 0)
+		(size 1.92 2.29)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.130208)
+		(uuid "f5c448e5-c752-5038-af70-ce8d009854eb")
+	)
+	(embedded_fonts no)
+)

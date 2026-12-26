@@ -1,0 +1,299 @@
+(kicad_symbol_lib
+  (version 20241209)
+  (generator "heypcb")
+  (generator_version "10.0")
+  (symbol "Waveshare_22668_Dock_H1"
+  					(exclude_from_sim no)
+  					(in_bom yes)
+  					(on_board yes)
+  					(in_pos_files yes)
+  					(duplicate_pin_numbers_are_jumpers no)
+  					(property "Reference" "U"
+  						(at -12.70 7.62 0)
+  						(show_name no)
+  						(do_not_autoplace no)
+  						(effects
+  							(font
+  								(size 1.27 1.27)
+  							)
+  						)
+  					)
+  					(property "Value" "Waveshare_22668_Dock_H1"
+  						(at 12.70 -5.08 0)
+  						(show_name no)
+  						(do_not_autoplace no)
+  						(effects
+  							(font
+  								(size 1.27 1.27)
+  							)
+  						)
+  					)
+  					(property "Footprint" "HeyPCB_Made:Waveshare_22668_Dock_H1"
+  						(at 0 0 0)
+  						(show_name no)
+  						(do_not_autoplace no)
+  						(hide yes)
+  						(effects
+  							(font
+  								(size 1.27 1.27)
+  							)
+  						)
+  					)
+  					(property "Description" "RUNBOOK の H1 側4つのはんだ接合穴。単一ハウジングではなく、相手基板のピンを接合する基板銅箔。基準 (31.75,16.60)、回転0度、部品面視。穴とパッド寸法は RUNBOOK 指定。H2 群を別フットプリントに分離し、両群間の実在しない部品体積を予約しない。"
+  						(at 0 0 0)
+  						(show_name no)
+  						(do_not_autoplace no)
+  						(hide yes)
+  						(effects
+  							(font
+  								(size 1.27 1.27)
+  							)
+  						)
+  					)
+  					(property "ki_keywords" "heypcb synthesised"
+  						(at 0 0 0)
+  						(show_name no)
+  						(do_not_autoplace no)
+  						(hide yes)
+  						(effects
+  							(font
+  								(size 1.27 1.27)
+  							)
+  						)
+  					)
+  					(symbol "Waveshare_22668_Dock_H1_0_1"
+  						(rectangle
+  							(start -12.70 5.08)
+  							(end 12.70 -2.54)
+  							(stroke
+  								(width 0.254)
+  								(type default)
+  							)
+  							(fill
+  								(type background)
+  							)
+  						)
+  					)
+  					(symbol "Waveshare_22668_Dock_H1_1_1"
+  						(pin passive line
+  							(at -15.24 2.54 0)
+  							(length 2.54)
+  							(name "H1-3"
+  								(effects
+  									(font
+  										(size 1.27 1.27)
+  									)
+  								)
+  							)
+  							(number "1"
+  								(effects
+  									(font
+  										(size 1.27 1.27)
+  									)
+  								)
+  							)
+  						)
+  						(pin passive line
+  							(at -15.24 0.00 0)
+  							(length 2.54)
+  							(name "H1-15_GP15"
+  								(effects
+  									(font
+  										(size 1.27 1.27)
+  									)
+  								)
+  							)
+  							(number "3"
+  								(effects
+  									(font
+  										(size 1.27 1.27)
+  									)
+  								)
+  							)
+  						)
+  						(pin passive line
+  							(at 15.24 2.54 180)
+  							(length 2.54)
+  							(name "H1-12"
+  								(effects
+  									(font
+  										(size 1.27 1.27)
+  									)
+  								)
+  							)
+  							(number "2"
+  								(effects
+  									(font
+  										(size 1.27 1.27)
+  									)
+  								)
+  							)
+  						)
+  						(pin passive line
+  							(at 15.24 0.00 180)
+  							(length 2.54)
+  							(name "H1-20_GND"
+  								(effects
+  									(font
+  										(size 1.27 1.27)
+  									)
+  								)
+  							)
+  							(number "4"
+  								(effects
+  									(font
+  										(size 1.27 1.27)
+  									)
+  								)
+  							)
+  						)
+  					)
+  				)
+  (symbol "Waveshare_22668_Dock_H2"
+  					(exclude_from_sim no)
+  					(in_bom yes)
+  					(on_board yes)
+  					(in_pos_files yes)
+  					(duplicate_pin_numbers_are_jumpers no)
+  					(property "Reference" "U"
+  						(at -12.70 7.62 0)
+  						(show_name no)
+  						(do_not_autoplace no)
+  						(effects
+  							(font
+  								(size 1.27 1.27)
+  							)
+  						)
+  					)
+  					(property "Value" "Waveshare_22668_Dock_H2"
+  						(at 12.70 -5.08 0)
+  						(show_name no)
+  						(do_not_autoplace no)
+  						(effects
+  							(font
+  								(size 1.27 1.27)
+  							)
+  						)
+  					)
+  					(property "Footprint" "HeyPCB_Made:Waveshare_22668_Dock_H2"
+  						(at 0 0 0)
+  						(show_name no)
+  						(do_not_autoplace no)
+  						(hide yes)
+  						(effects
+  							(font
+  								(size 1.27 1.27)
+  							)
+  						)
+  					)
+  					(property "Description" "RUNBOOK 指定の H2 側4つの基板接合穴。基準 (4.75,16.60)、回転0度、部品面視。H2-1、H2-10、H2-18、H2-19 の順。H2-20 は設けない。左右群間に実在しない部品体積を予約しないため H1 群と分離。穴とパッド寸法および座標は RUNBOOK とユーザー指定による。"
+  						(at 0 0 0)
+  						(show_name no)
+  						(do_not_autoplace no)
+  						(hide yes)
+  						(effects
+  							(font
+  								(size 1.27 1.27)
+  							)
+  						)
+  					)
+  					(property "ki_keywords" "heypcb synthesised"
+  						(at 0 0 0)
+  						(show_name no)
+  						(do_not_autoplace no)
+  						(hide yes)
+  						(effects
+  							(font
+  								(size 1.27 1.27)
+  							)
+  						)
+  					)
+  					(symbol "Waveshare_22668_Dock_H2_0_1"
+  						(rectangle
+  							(start -12.70 5.08)
+  							(end 12.70 -2.54)
+  							(stroke
+  								(width 0.254)
+  								(type default)
+  							)
+  							(fill
+  								(type background)
+  							)
+  						)
+  					)
+  					(symbol "Waveshare_22668_Dock_H2_1_1"
+  						(pin passive line
+  							(at -15.24 2.54 0)
+  							(length 2.54)
+  							(name "H2-1"
+  								(effects
+  									(font
+  										(size 1.27 1.27)
+  									)
+  								)
+  							)
+  							(number "1"
+  								(effects
+  									(font
+  										(size 1.27 1.27)
+  									)
+  								)
+  							)
+  						)
+  						(pin passive line
+  							(at -15.24 0.00 0)
+  							(length 2.54)
+  							(name "H2-18_VSYS"
+  								(effects
+  									(font
+  										(size 1.27 1.27)
+  									)
+  								)
+  							)
+  							(number "3"
+  								(effects
+  									(font
+  										(size 1.27 1.27)
+  									)
+  								)
+  							)
+  						)
+  						(pin passive line
+  							(at 15.24 2.54 180)
+  							(length 2.54)
+  							(name "H2-10"
+  								(effects
+  									(font
+  										(size 1.27 1.27)
+  									)
+  								)
+  							)
+  							(number "2"
+  								(effects
+  									(font
+  										(size 1.27 1.27)
+  									)
+  								)
+  							)
+  						)
+  						(pin passive line
+  							(at 15.24 0.00 180)
+  							(length 2.54)
+  							(name "H2-19_GND"
+  								(effects
+  									(font
+  										(size 1.27 1.27)
+  									)
+  								)
+  							)
+  							(number "4"
+  								(effects
+  									(font
+  										(size 1.27 1.27)
+  									)
+  								)
+  							)
+  						)
+  					)
+  				)
+)
